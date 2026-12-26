@@ -63,7 +63,7 @@ SESK handling rules:
 ## 6. Engineering evidence rules
 
 1. A page may be used to discover references, but every technical claim must be checked against its cited standard edition or primary publication.
-2. Record UK National Annex assumptions explicitly; do not silently transfer UK values to Finland or another country.
+2. Record UK National Annex assumptions explicitly; do not silently transfer UK values to another country.
 3. Advisory Desk Notes can explain interpretation and highlight corrections, but they do not amend a standard.
 4. Distinguish a worked example's exact input data from a general rule. Reproduce the example independently before using it as a numerical benchmark.
 5. Where two recognised design approaches differ, store them as separate methodologies with jurisdiction, standard edition, assumptions and limitations. Do not merge them into one universal algorithm.

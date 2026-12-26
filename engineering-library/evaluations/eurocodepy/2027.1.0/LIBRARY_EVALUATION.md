@@ -190,7 +190,7 @@ A separate SESK benchmark was added at `engineering-library/benchmarks/en1991-1-
 - CI: 6 passed in 0.25 s on Python 3.12.16, exact source commit pinned.
 - Run: https://github.com/BarminovB/Structural-engineering-SKILLS-KIT/actions/runs/51984969679.
 
-**Interpretation:** this is evidence for one narrow first-generation function scope only. It does not validate Finland's National Annex, the second-generation standard, or wind actions generally. Independent engineering verification is still required before marking the benchmark Verified or approving the package function.
+**Interpretation:** this is evidence for one narrow first-generation function scope only. It does not validate any National Annex, the second-generation standard, or wind actions generally. Independent engineering verification is still required before marking the benchmark Verified or approving the package function.
 
 
 ### 6.5 Independent benchmark — EN 1993-1-1 IPE300 classification
@@ -209,7 +209,7 @@ A separate SESK benchmark was added at `engineering-library/benchmarks/en1993-1-
 - IPE500 S235 source example expects web Class 3, flange Class 1, section Class 3 in pure compression. At NEd=100 kN, MEd=0 the pinned package returns web/section Class 1 with alpha=0.548966; the independent expectation is alpha=1 and Class 3.
 - A later test-signature cleanup caused pytest collection failure in run 51988744977 (parameter-name/tuple-arity mismatch); the test file was restored to the exact passing sweep revision. This was a test-harness configuration error, not a package calculation result.
 
-**Probable defect identified and expanded:** the pinned source implements `alpha = clamp(0.5 + NEd/(2 tw fy c_web), 0, 1)` in `web_alpha_psi`, while the same function's docstring states that pure compression gives `alpha = 1` and `psi = 1`. With MEd = 0, the expanded sweep tests NEd = 1, 10, 100, 300, 800 and 1500 kN. The four lower values produce alpha below 1.0 and fail the independent expectation (strict xfail); the 800 and 1500 kN controls clamp alpha to 1.0 and pass. The independent Table 5.2 class remains Class 2 throughout because 33 < c/t = 35.014 < 38.
+**Probable defect identified and expanded:** the pinned source derives the web's plastic compressed fraction in `web_alpha_psi` from the applied axial force and the web resistance parameters and bounds the result to the interval from zero to one, while the same function's docstring states that pure compression gives `alpha = 1` and `psi = 1`. With MEd = 0, the expanded sweep tests NEd = 1, 10, 100, 300, 800 and 1500 kN. The four lower values produce alpha below 1.0 and fail the independent expectation (strict xfail); the 800 and 1500 kN controls clamp alpha to 1.0 and pass. The independent Table 5.2 class remains Class 2 throughout because 33 < c/t = 35.014 < 38.
 
 EurocodeApplied's IPE300/S235 table independently reports web Class 1 in pure bending, web Class 2 in pure uniform compression, and flange Class 1. Its stated basis is EN 1993-1-1:2005+AC2:2009, while this benchmark uses 2005+A1:2014; it is used only as secondary corroboration of the matching Table 5.2 limits and pure-stress-state classes, not as the normative basis.
 

@@ -4,9 +4,6 @@ name: Independent reference tests
 on:
   push:
     branches: [main, WIP]
-    paths:
-      - ".github/workflows/independent-reference-tests.yml"
-      - "engineering-library/benchmarks/**"
   workflow_dispatch:
 
 permissions:

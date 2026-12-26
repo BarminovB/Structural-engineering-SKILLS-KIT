@@ -1,6 +1,6 @@
 # Licensing, Third-Party Content and External Model Data Policy
 
-**Status: Proposed policy — project-wide licence selection has not yet been adopted.**
+**Status: Licence model adopted by the project owner on 2026-12-26 — Apache-2.0 for original code and CC BY 4.0 for original documentation and skills. Root licence files have not been added yet. This document is a project policy, not legal advice.**
 
 This document separates the licence for original SESK work from the licences and rights governing third-party software, standards, publications, datasets and user project information.
 
@@ -15,18 +15,18 @@ The intended project model is:
 
 A licence does not make third-party material available for relicensing. Every file and dataset must retain its actual rights and provenance.
 
-## 2. Recommended licence structure
+## 2. Licence structure
 
 The recommended baseline is a dual licence for original project material:
 
-| Material | Recommended licence | Intended effect |
+| Material | Licence | Intended effect |
 |---|---|---|
 | Original source code, scripts, schemas, tests and software templates | Apache License 2.0 | Commercial use, modification and redistribution; preserves required notices and provides an express contributor patent licence |
 | Original prose, skills, methodologies, diagrams and other documentation | Creative Commons Attribution 4.0 International (CC BY 4.0) | Commercial reuse and adaptation with attribution, licence link and change indication |
 | Third-party code, documents, figures, tables and datasets | Their own exact licence or permission | Never automatically relicensed under SESK terms |
 | Standards and National Annexes | Publisher's copyright and applicable permissions | Store bibliographic metadata, clause references and independently authored calculations; do not redistribute protected standards text |
 
-This is a recommendation, not an effective licence grant. Do not add a root LICENSE file or claim that all repository contents are Apache-2.0 / CC BY 4.0 until the project owner confirms the choice and the repository has been checked for material that cannot be relicensed.
+The project owner confirmed this model on 2026-12-26. It is not yet an effective licence grant: do not add a root LICENSE file or claim that all repository contents are Apache-2.0 / CC BY 4.0 until the third-party items in the repository have been recorded and checked.
 
 ### Why Apache-2.0 for code
 

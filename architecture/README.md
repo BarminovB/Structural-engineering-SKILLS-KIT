@@ -10,7 +10,7 @@ It is not a runtime platform, central calculation API, RAG service or mandatory 
 
 ```text
 AI Coding Agents
-(Codex / Claude Code / Gemini CLI / Qwen / others)
+(Codex / Gemini CLI / Qwen / others)
                      |
                      v
        Structural Engineering Skills Kit

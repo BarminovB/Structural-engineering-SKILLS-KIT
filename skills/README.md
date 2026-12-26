@@ -57,6 +57,6 @@ A skill must distinguish verified requirements from hypotheses and must not fabr
 
 ## Model compatibility
 
-Skills must remain portable across Codex, Claude Code, Gemini CLI, Qwen and other compatible agents. Provider-specific files are optional adapters, not the canonical source of the skill.
+Skills must remain portable across Codex, Gemini CLI, Qwen and other compatible agents. Provider-specific files are optional adapters, not the canonical source of the skill.
 
 Task profiles (Small, General, Advanced) describe task complexity and expected decomposition; they do not bind tasks to particular models.

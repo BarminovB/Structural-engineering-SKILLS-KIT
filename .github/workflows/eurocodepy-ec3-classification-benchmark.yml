@@ -2,11 +2,8 @@ name: EurocodePy EC3 classification benchmark
 # Regression suite includes the six-point pure-compression alpha invariance sweep.
 
 on:
-  push:
-    branches: [main, WIP]
-    paths:
-      - ".github/workflows/eurocodepy-ec3-classification-benchmark.yml"
-      - "engineering-library/benchmarks/en1993-1-1/cross-section-classification-ipe300-s235/**"
+  # Manual only: the package under test is rejected for SESK.
+  # Run this workflow to reproduce the historical evidence.
   workflow_dispatch:
 
 permissions:

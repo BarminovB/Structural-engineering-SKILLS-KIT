@@ -158,9 +158,9 @@
       2,
       2
     ],
-    "source_expression": "clamp(0.5 + NEd*1000/(2*tw*fy*c_web), 0, 1)",
+    "source_behaviour": "Not reproduced. The upstream web_alpha_psi implementation derives alpha from the applied axial force and the web resistance parameters and bounds the result to the interval from zero to one; see the link in methodology.md.",
     "expected_pinned_release_behavior": "strict xfail at 1, 10, 100 and 300 kN; pass at 800 and 1500 kN",
-    "engineering_interpretation": "The function documentation states pure compression alpha=1 and psi=1. The source expression produces load-dependent alpha for low positive NEd despite MEd=0."
+    "engineering_interpretation": "The function documentation states pure compression alpha=1 and psi=1. The upstream implementation produces load-dependent alpha for low positive NEd despite MEd=0."
   },
   "ci_result": {
     "date": "2026-12-26",

@@ -1,11 +1,8 @@
 name: EurocodePy 2027.1.0 audit
 
 on:
-  push:
-    branches: [main, WIP]
-    paths:
-      - ".github/workflows/eurocodepy-2027.1.0-audit.yml"
-      - "engineering-library/evaluations/eurocodepy/2027.1.0/**"
+  # Manual only: the package under test is rejected for SESK.
+  # Run this workflow to reproduce the historical evidence.
   workflow_dispatch:
 
 permissions:

@@ -1,11 +1,8 @@
 name: EurocodePy wind qp benchmark
 
 on:
-  push:
-    branches: [main, WIP]
-    paths:
-      - ".github/workflows/eurocodepy-wind-qp-benchmark.yml"
-      - "engineering-library/benchmarks/en1991-1-4/peak-velocity-pressure-terrain-iii/**"
+  # Manual only: the package under test is rejected for SESK.
+  # Run this workflow to reproduce the historical evidence.
   workflow_dispatch:
 
 permissions:

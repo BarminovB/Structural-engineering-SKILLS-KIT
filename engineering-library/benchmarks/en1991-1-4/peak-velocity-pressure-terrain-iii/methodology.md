@@ -61,4 +61,4 @@ Cross-check: qp = 0.5 rho vp^2.
 - This case avoids z < zmin. Separate boundary tests check clamping to zmin.
 - These equations/defaults belong to the first-generation standard. Do not silently reuse this benchmark for second-generation EN 1991-1-4.
 - National Annex provisions may replace recommended values or the recommended procedure. A country-specific benchmark is required before claiming NA coverage.
-- The supplied vb = 26 m/s is a test input only; it is not asserted to be the Finnish basic wind velocity.
+- The supplied vb = 26 m/s is a test input only; it is not asserted to be the basic wind velocity of any specific country.
