@@ -1,0 +1,19 @@
+[project]
+name = "sesk-pilot-ec3-cross-section"
+version = "0.1.0"
+description = "SESK pilot: cross-section resistance of rolled I/H sections to EN 1993-1-1:2005"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+sesk-pilot-ec3 = "sesk_pilot.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

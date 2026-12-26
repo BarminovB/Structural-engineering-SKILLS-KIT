@@ -1,5 +1,6 @@
 name: Independent reference tests
-# Runs the benchmark reference implementations only. No third-party engineering package is installed.
+# Runs the independent reference tests of the benchmarks and the pilot test suite.
+# No third-party engineering package is installed.
 
 on:
   push:
@@ -36,3 +37,6 @@ jobs:
 
       - name: Run EN 1993-1-1 reference tests
         run: python -m pytest -q engineering-library/benchmarks/en1993-1-1/cross-section-classification-ipe300-s235/test_reference.py
+
+      - name: Run the pilot test suite
+        run: python -m pytest -q pilot/ec3-cross-section
