@@ -18,15 +18,18 @@
 
 ## 2. Test execution
 
-Local run on 2026-12-27: 66 passed, Python 3.12.10, pytest 9.2.0, from the
+Local run on 2026-12-27: 104 passed, Python 3.12.10, pytest 9.2.0, from the
 repository root with `python -m pytest -q pilot/ec3-cross-section`. The run
-used no third-party engineering package.
+used no third-party engineering package. 99 of these tests need no display;
+5 are the smoke test of the desktop view (section 8).
 
 Continuous integration, workflow "Independent reference tests", run 52018593294
 on commit 07e6622, 2026-12-26 22:32 UTC: the job "Python 3.12 - independent
 reference calculations" completed with success, including the step "Run the
 pilot test suite". Acceptance criterion AC-1 (all tests pass on Python 3.12 in
-continuous integration) is met by this run.
+continuous integration) is met by this run. That commit predates the desktop
+interface; continuous integration has not yet run the version with the
+interface.
 
 A passing run is evidence that the tests pass; it is not engineering
 verification. Acceptance criterion AC-8 remains open, see section 5.
@@ -99,3 +102,32 @@ calculation report.
 The PDF files consulted are kept outside the repository on the
 author's workstation and are not part of the project. They are recorded
 in `metadata.json`.
+
+## 8. Desktop interface
+
+The interface was added on 2026-12-27 (design specification version 0.2.0). It
+adds no calculation: the presenter calls the same `check_section` function as
+the command line, and the view imports the presenter only.
+
+| Item | Evidence | Result |
+|---|---|---|
+| Interface equals command line | Same result and same exit status for the three example inputs | Equal |
+| Exported report | Interface export and command-line `--report` for the HEM 500 example | Identical files |
+| Parsing rule | Accepts `.` and `,`; rejects empty, non-numeric, inner-space and non-finite values | As specified |
+| Unsupported cases | Four cases; each carries the message of the core | As specified |
+| Drawing | Bounding box equals b and h; symmetric about both axes | As specified |
+| Status banner | Text compared with `status` in `metadata.json` by a test | Equal |
+| View | Five smoke tests: start, calculate and export, invalid input, unsupported case, reset | Pass on the development workstation |
+
+Acceptance criteria AC-9 and AC-10 are met by these tests.
+
+Two observations, neither affecting the calculation:
+
+1. On the development workstation, creating the window failed intermittently
+   while pytest captured output (Tcl library files reported as unreadable).
+   With capture suspended while the window is created, the view tests passed
+   in 12 of 12 runs. The cause was not established; the fixture suspends
+   capture for window creation only.
+2. The window was inspected once with the HEM 500 example and once in each
+   error state, to check the layout. This was a visual check by the author,
+   not a test.

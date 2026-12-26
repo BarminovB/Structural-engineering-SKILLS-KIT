@@ -65,8 +65,9 @@ A skill is ready for use when:
 ### A. Core Development Skills
 
 - [Project Initialization and Design Specification](core-development/project-initialization-and-design-specification/SKILL.md)
+- [Engineering User Interface](core-development/engineering-user-interface/SKILL.md)
 
-Planned: Engineering Software Architecture, Python Engineering Development, GUI Development, Reporting and Documentation, Testing, Packaging and Release.
+Planned: Engineering Software Architecture, Python Engineering Development, Reporting and Documentation, Testing, Packaging and Release.
 
 ### B. Engineering Skills
 

@@ -22,7 +22,15 @@
     "methodology": "verification/methodology.md",
     "independent_reference": "verification/reference_geometry.py",
     "tests": "tests/",
-    "verification_report": "verification/verification_report.md"
+    "verification_report": "verification/verification_report.md",
+    "interface_presenter": "src/sesk_pilot/ui_presenter.py",
+    "interface_view": "src/sesk_pilot/ui_tk.py",
+    "interface_tests": ["tests/test_ui_presenter.py", "tests/test_ui_tk.py"]
+  },
+  "interface": {
+    "toolkit": "tkinter (Python standard library)",
+    "note": "The interface adds no calculation: the presenter calls the same check_section function as the command line and the view imports the presenter only. The engineering evidence is unchanged.",
+    "equivalence": "For every example input the interface result equals the command-line result, and the exported report equals the command-line report."
   },
   "expected_results": {
     "section_properties_vs_integration": {

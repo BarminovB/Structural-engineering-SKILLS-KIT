@@ -1,6 +1,6 @@
 # Design Specification: EC3 cross-section resistance pilot
 
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Date:** 2026-12-27  
 **Status:** Draft
 
@@ -16,7 +16,8 @@ engineering software; it is not a design tool.
 
 A structural engineer or an AI coding agent uses the package to check one
 cross-section for a given set of design actions and to obtain a calculation
-report. The report states the section properties, the classification, each
+report. The same check is available through a desktop interface, which
+shows the results, a drawing of the section and a utilisation diagram. The report states the section properties, the classification, each
 resistance, each utilisation and the governing check.
 
 ## 3. Functional requirements
@@ -32,6 +33,8 @@ resistance, each utilisation and the governing check.
 | FR-7 | Report the utilisation of each check, the governing check and pass or fail. |
 | FR-8 | Reject input outside the scope with a clear error and a non-zero exit code. |
 | FR-9 | Produce a calculation report in Markdown that lists inputs, properties, classification, resistances, utilisations, notes and limitations. |
+| FR-10 | Provide a desktop interface for entering the input, reading the results, seeing the section drawing and the utilisation diagram, and exporting the calculation report. |
+| FR-11 | The interface shows the verification status at all times, and reports invalid input and unsupported cases with a clear message and without leaving an earlier result on screen. |
 
 ## 4. Non-functional requirements
 
@@ -43,6 +46,8 @@ resistance, each utilisation and the governing check.
 | NFR-4 | Each formula carries its clause reference; the methodology document states the source of every transcribed value. |
 | NFR-5 | Invalid or out-of-scope input raises `ValueError`; the CLI does not print a traceback. |
 | NFR-6 | Python 3.10 or later. |
+| NFR-7 | The interface adds no runtime dependency outside the standard library and computes no engineering quantity; the core stays usable without a display. |
+| NFR-8 | The interface and the command line give the same result for the same input, and the exported report is identical to the command-line report. |
 
 ## 5. Inputs and outputs
 
@@ -59,6 +64,10 @@ Input (JSON file):
 `actions` may be omitted; each action defaults to zero. Compression and
 sagging moment are positive.
 
+The desktop interface shows the same fields with their units, plus the
+steel grade as a list of the supported grades. It accepts `.` or `,` as the
+decimal separator and rejects thousands separators and inner spaces.
+
 Output: a `CheckResult` with the properties, classification, resistances,
 utilisations, governing check, status and notes; a Markdown report; or the
 same result as JSON.
@@ -73,10 +82,13 @@ same result as JSON.
 | `check.py` | scope control, sequence of checks, utilisation, status |
 | `report.py` | Markdown report |
 | `cli.py` | input parsing, output, exit codes |
+| `ui_presenter.py` | toolkit-free presenter: form parsing, calls to `check`, result rows, drawing primitives, report export |
+| `ui_tk.py` | desktop view (Tkinter): widgets and events; calls `ui_presenter` only |
 
-Dependencies run in one direction: `cli` and `report` depend on `check`,
-`check` on `classification` and `resistance`, and those on `section`. No
-module imports a candidate third-party package.
+Dependencies run in one direction: `cli`, `report` and `ui_presenter` depend
+on `check`, `check` on `classification` and `resistance`, and those on
+`section`; `ui_tk` depends on `ui_presenter` only and imports no calculation
+module. No module imports a candidate third-party package.
 
 ## 7. Design basis and route decisions
 
@@ -102,6 +114,8 @@ module imports a candidate third-party package.
 | AC-6 | Out-of-scope input is rejected in every case listed in the README. |
 | AC-7 | The report contains the limitations section and states that the result is not approved for design use. |
 | AC-8 | Engineering verification of the transcribed standard values is recorded before the status leaves Draft. |
+| AC-9 | The presenter tests pass without a display; the view smoke test passes where Tkinter can start a window. |
+| AC-10 | For every example input the interface result equals the command-line result, and the exported report equals the command-line report. |
 
 ## 9. Verification plan
 
@@ -124,3 +138,12 @@ module imports a candidate third-party package.
 | Route for combined bending and compression differs from the reviewer's practice | Route stated in the methodology and reported in the notes of every affected result. |
 | Section property model disagrees with the product standard for unusual sections | Limited to rolled I and H sections; checked against numerical integration and published tables. |
 | Scope creep towards member design | Out-of-scope input is rejected; new scope requires a new decision. |
+| The interface shows a stale or wrong result | One view model per calculation; the view clears results on every error; equivalence tests against the command line. |
+| An engineering quantity is computed in the interface and disagrees with the core | The view imports the presenter only; a test checks its imports; review criterion: no arithmetic on engineering quantities in the view. |
+
+## 11. Change notes
+
+- 2026-12-27, version 0.2.0: added the desktop interface (FR-10, FR-11,
+  NFR-7, NFR-8, AC-9, AC-10). No change to the engineering scope, the
+  design basis or the calculation; the verification status is unchanged.
+- 2026-12-27, version 0.1.0: first issue.

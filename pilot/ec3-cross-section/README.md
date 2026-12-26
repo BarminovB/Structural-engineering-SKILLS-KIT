@@ -27,11 +27,17 @@ biaxial bending, other steel grades.
 ```bash
 python -m pytest -q pilot/ec3-cross-section
 PYTHONPATH=pilot/ec3-cross-section/src python -m sesk_pilot.cli pilot/ec3-cross-section/examples/hem500-nmv.json
+PYTHONPATH=pilot/ec3-cross-section/src python -m sesk_pilot.ui_tk
 ```
 
 The CLI exits with 0 when the check passes, 1 when it fails and 2 for invalid
 or unsupported input. Options: `--report FILE` writes the Markdown report,
 `--json` prints the full result as JSON.
+
+The last command opens the desktop interface: an input form with units, a
+results table, a drawing of the section to scale, a utilisation diagram
+and an export of the same calculation report. The interface uses Tkinter
+from the standard library and shows the verification status at all times.
 
 ## Layout
 
@@ -47,6 +53,8 @@ pilot/ec3-cross-section/
     check.py                        scope control and utilisation checks
     report.py                       Markdown calculation report
     cli.py                          command-line interface
+    ui_presenter.py                 toolkit-free presenter of the desktop interface
+    ui_tk.py                        desktop interface (Tkinter)
   tests/                            tests of the package
   verification/
     metadata.json                   scope, sources, expected results, tolerances, limitations
@@ -57,3 +65,5 @@ pilot/ec3-cross-section/
 ```
 
 The package has no runtime dependencies; pytest is needed for the tests only.
+The view tests are skipped when Tkinter cannot start a window, for example
+on a machine without a display.
