@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-12-26",
+  "sources": [
+    {
+      "id": "steelconstruction_info",
+      "name": "SteelConstruction.info",
+      "canonical_url": "https://steelconstruction.info/",
+      "organisation": "BCSA / Steel for Life / Steel Construction Institute (SCI)",
+      "source_class": "official_industry_explanatory_reference",
+      "disciplines": [
+        "structural_steel",
+        "steel_connections",
+        "composite_construction",
+        "fire",
+        "fabrication",
+        "construction"
+      ],
+      "status": "evidence_checked_source_discovery",
+      "entry_points": [
+        "https://steelconstruction.info/Topics/Design",
+        "https://steelconstruction.info/topics/design/design-codes-and-standards",
+        "https://steelconstruction.info/topics/design/member-design/",
+        "https://steelconstruction.info/topics/design/advisory-desk-notes/",
+        "https://steelconstruction.info/topics/design/the-blue-book/"
+      ],
+      "linked_resource_families": [
+        "SCI publications",
+        "BCSA publications",
+        "Steel for Life design tools and Blue Book",
+        "New Steel Construction technical articles and digests",
+        "Steelbiz",
+        "external standards, research, textbooks, manufacturer data and software resources"
+      ],
+      "rights_summary": "BCSA/Tata Steel Europe/SCI-owned website material may be freely used if the source is acknowledged and the material is not altered or modified; material not owned by those organisations requires permission from its owner. Assess each linked item separately.",
+      "reuse_default": "link_and_cite; do_not_mirror_or_adapt_until_exact_item_rights_are_checked",
+      "national_annex_warning": "Many design articles and tools use UK National Annex values. Record jurisdiction and NA for every engineering use.",
+      "priority_records": [
+        {
+          "id": "steelconstruction_ad407_section_classification",
+          "title": "AD 407 — Section Classification",
+          "date": "2017-05",
+          "url": "https://steelconstruction.info/upload/Wiki-Files/a/ad/AD-407.pdf",
+          "topic": "EC3 alpha/psi approaches for combined bending and compression",
+          "use_limit": "Do not use as a universal method; note documents divergent national approaches and refers to SCI P362, Gardner & Nethercot and ECCS."
+        },
+        {
+          "id": "steelconstruction_member_design",
+          "title": "Member design: verification of steel members per BS EN 1993-1-1",
+          "url": "https://steelconstruction.info/topics/design/member-design/",
+          "topic": "EC3 member design overview",
+          "standard_basis": "BS EN 1993-1-1:2005+A1:2014"
+        },
+        {
+          "id": "steelconstruction_msb08_example4",
+          "title": "Steel Buildings in Europe — Part 8, Worked Example 4: Compression Resistance",
+          "url": "https://steelconstruction.info/upload/Wiki-Files/8/8f/SBE_MS8.pdf#page=32",
+          "topic": "Pure compression IPE500 S235 classification",
+          "reported_result": "web Class 3; flange Class 1; section Class 3",
+          "reported_geometry_mm": {
+            "h": 500,
+            "b": 200,
+            "tw": 10.2,
+            "tf": 16,
+            "r": 21,
+            "c_web": 426,
+            "c_flange": 73.9
+          },
+          "reported_ratios": {
+            "web_c_over_t": 41.8,
+            "flange_c_over_t": 4.6
+          },
+          "limitation": "Older worked example; separate section and publication, not an IPE300-specific benchmark."
+        },
+        {
+          "id": "steelconstruction_ad476",
+          "title": "AD 476 — Design of a parallel flange channel for axial compression and bending",
+          "date": "2021-11",
+          "url": "https://steelconstruction.info/topics/design/advisory-desk-notes/",
+          "topic": "Combined N+M channel section benchmark candidate"
+        },
+        {
+          "id": "steelconstruction_ad479",
+          "title": "AD 479 — Design moments in equations 6.61 and 6.62 of BS EN 1993-1-1",
+          "date": "2022-01",
+          "url": "https://steelconstruction.info/topics/design/advisory-desk-notes/",
+          "topic": "EC3 interaction equation interpretation"
+        },
+        {
+          "id": "steelconstruction_ad537",
+          "title": "AD 537 — Web resistance",
+          "date": "2025-02",
+          "url": "https://steelconstruction.info/topics/design/advisory-desk-notes/",
+          "topic": "EC3 web resistance"
+        }
+      ]
+    }
+  ]
+}

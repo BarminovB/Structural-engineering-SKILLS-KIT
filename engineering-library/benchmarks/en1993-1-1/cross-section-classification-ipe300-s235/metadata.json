@@ -1,0 +1,204 @@
+{
+  "benchmark_id": "EN1993-1-1-CLASS-IPE300-S235-001",
+  "title": "IPE300 cross-section classification under pure bending and uniform compression",
+  "discipline": "steel_design",
+  "standard": "EN 1993-1-1:2005+A1:2014",
+  "standard_generation": "first_generation",
+  "national_annex_basis": "Classification limits from Table 5.2; no country-specific NDP is used in this benchmark",
+  "library": "EurocodePy 2027.1.0",
+  "library_tag": "v2027.1.0",
+  "library_commit": "4c71b52b78f148bd110cd98d281c27e23c35e826",
+  "status": "ci_passed_with_probable_defect_engineering_verification_pending",
+  "scope": "Classification of a rolled IPE300 section, S235, under pure major-axis bending and pure uniform axial compression. Class 4 effective widths and combined N+M stress gradients are excluded.",
+  "inputs_file": "input.json",
+  "methodology_file": "methodology.md",
+  "independent_implementation": "reference_calculation.py",
+  "tests_file": "test_benchmark.py",
+  "reference_tests_file": "test_reference.py",
+  "verification_report": "verification_report.md",
+  "units": {
+    "length": "mm",
+    "stress": "MPa",
+    "force": "kN",
+    "moment": "kNm"
+  },
+  "expected_results": {
+    "epsilon_S235": 1,
+    "c_web_mm": 248.6,
+    "c_flange_mm": 56.45,
+    "web_c_over_tw": 35.014084507042256,
+    "flange_c_over_tf": 5.27570093457944,
+    "pure_major_axis_bending": {
+      "web_class": 1,
+      "flange_class": 1,
+      "section_class": 1
+    },
+    "uniform_compression": {
+      "web_class": 2,
+      "flange_class": 1,
+      "section_class": 2
+    }
+  },
+  "sources": [
+    {
+      "type": "normative_standard_reference",
+      "title": "EN 1993-1-1:2005+A1:2014",
+      "clauses": [
+        "5.5"
+      ],
+      "tables": [
+        "5.2"
+      ],
+      "note": "Use the applicable licensed standard for design; this benchmark records the reference and reproduces only the necessary classification criteria."
+    },
+    {
+      "type": "manufacturer_section_catalogue",
+      "title": "British Steel product brochure — European IPE sections",
+      "url": "https://www.britishsteel.co.uk/wp-content/uploads/2026/03/British-Steel-product-brochure-03.03.26-4.pdf",
+      "relevant_page": 90,
+      "use": "IPE300 nominal dimensions h=300 mm, b=150 mm, tw=7.1 mm, tf=10.7 mm, r=15 mm."
+    },
+    {
+      "type": "manufacturer_section_catalogue",
+      "title": "ArcelorMittal Sections and Merchant Bars Sales Programme",
+      "url": "https://constructalia.arcelormittal.com/files/IPE--002252ae967625e833db2902be4103be.pdf",
+      "relevant_page": 3,
+      "use": "Independent corroboration of IPE300 dimensions and clear web depth 248.6 mm."
+    },
+    {
+      "type": "independent_secondary_design_reference",
+      "title": "EurocodeApplied — Table of design properties for flanged steel profiles",
+      "url": "https://eurocodeapplied.com/design/en1993/ipe-hea-heb-hem-design-properties",
+      "stated_standard_basis": "EN 1993-1-1:2005+AC2:2009",
+      "relevant_entry": "IPE300, S235: web pure bending Class 1; web pure uniform compression Class 2; flanges in uniform compression Class 1",
+      "use": "Independent secondary corroboration of the IPE300 classification and the Table 5.2 limits.",
+      "limitation": "The page cites 2005+AC2:2009 whereas this benchmark is based on 2005+A1:2014. The comparison is restricted to the Table 5.2 limits and stated pure-stress-state classifications; it does not establish equivalence of all clauses or replace the licensed standard."
+    },
+    {
+      "type": "independent_industry_technical_note",
+      "title": "SCI Advisory Desk AD 407 — Section Classification",
+      "url": "https://steelconstruction.info/upload/Wiki-Files/a/ad/AD-407.pdf",
+      "publication_date": "2017-05",
+      "use": "Methodology context for alpha/psi under combined bending and compression; records that EN 1993-1-1 does not prescribe one calculation route and that national approaches differ.",
+      "limitation": "This note concerns combined bending/compression. It is not used to determine the pure uniform-compression alpha=1, psi=1 case in this benchmark."
+    },
+    {
+      "type": "independent_published_worked_example",
+      "title": "Steel Buildings in Europe — Multi-Storey Steel Buildings, Part 8: Design Software — Section Capacity, Worked Example 4: Compression Resistance",
+      "url": "https://steelconstruction.info/upload/Wiki-Files/8/8f/SBE_MS8.pdf#page=32",
+      "page_reference": "Document pages 8-24 to 8-25; PDF page 32 onward",
+      "section": "IPE500",
+      "steel_grade": "S235",
+      "reported_classification": "Web Class 3; flange Class 1; section Class 3 under pure compression",
+      "use": "Independent pure-compression cross-section classification benchmark for a second rolled I-section geometry.",
+      "limitation": "Older Steel Alliance worked example (2010), based on recommended EN 1993-1-1 values. It is a different section from the primary IPE300 case and does not establish a universal alpha/psi method for combined N+M."
+    }
+  ],
+  "limitations": [
+    "First-generation EN 1993-1-1 only; no second-generation Eurocode verification.",
+    "Only pure major-axis bending and pure uniform compression are benchmarked.",
+    "No combined N+M stress-gradient calculation is verified.",
+    "No Class 4 effective-width calculation is verified; that is an EN 1993-1-5 scope.",
+    "No National Annex-specific deviation is evaluated.",
+    "The low axial compression case is expected to expose a probable implementation defect in EurocodePy; it requires independent engineering verification."
+  ],
+  "verification_run": {
+    "date": "2026-12-26",
+    "workflow_run_id": 51986775435,
+    "workflow_run_url": "https://github.com/BarminovB/Structural-engineering-SKILLS-KIT/actions/runs/51986775435",
+    "runner": "ubuntu-24.04",
+    "python": "3.12.16",
+    "result": "20 passed, 1 xfailed",
+    "xfail_reason": "Probable defect in pure uniform compression: low positive NEd produces alpha_web < 1 and an unconservative lower section class."
+  },
+  "diagnostic_finding": {
+    "load_case": "NEd = 100 kN, MEd = 0",
+    "expected": {
+      "alpha_web": 1,
+      "section_class": 2
+    },
+    "observed": {
+      "alpha_web": 0.6205431868870228,
+      "psi_web": 1,
+      "section_class": 1
+    },
+    "status": "probable_defect_engineering_verification_pending"
+  },
+  "diagnostic_sweep": {
+    "load_case": "MEd = 0; pure uniform axial compression",
+    "applied_NEd_kN": [
+      1,
+      10,
+      100,
+      300,
+      800,
+      1500
+    ],
+    "expected_alpha_web": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "expected_web_class": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "expected_section_class": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "source_expression": "clamp(0.5 + NEd*1000/(2*tw*fy*c_web), 0, 1)",
+    "expected_pinned_release_behavior": "strict xfail at 1, 10, 100 and 300 kN; pass at 800 and 1500 kN",
+    "engineering_interpretation": "The function documentation states pure compression alpha=1 and psi=1. The source expression produces load-dependent alpha for low positive NEd despite MEd=0."
+  },
+  "ci_result": {
+    "date": "2026-12-26",
+    "workflow_run_id": 51989740509,
+    "workflow_run_url": "https://github.com/BarminovB/Structural-engineering-SKILLS-KIT/actions/runs/51989740509",
+    "runner": "ubuntu-24.04",
+    "python": "3.12.16",
+    "result": "24 passed, 5 xfailed",
+    "xfail_reason": "Four IPE300 pure-compression force levels and one independent IPE500 pure-compression comparison reproduce the pinned release's load-dependent alpha result instead of alpha=1 for uniform compression."
+  },
+  "additional_cases": [
+    {
+      "id": "IPE500-S235-pure-compression-secondary-worked-example",
+      "geometry_mm": {
+        "h": 500,
+        "b": 200,
+        "tw": 10.2,
+        "tf": 16,
+        "r": 21
+      },
+      "c_web_mm": 426,
+      "c_web_over_tw": 41.76470588235294,
+      "c_flange_mm": 73.9,
+      "c_flange_over_tf": 4.61875,
+      "expected": {
+        "web_class": 3,
+        "flange_class": 1,
+        "section_class": 3
+      },
+      "package_probe": {
+        "NEd_kN": 100,
+        "MEd_kNm": 0,
+        "observed_alpha_web": 0.5489657455230619,
+        "observed_web_class": 1,
+        "observed_section_class": 1
+      },
+      "status": "ci_passed_strict_xfail",
+      "workflow_run_id": 51989740509
+    }
+  ]
+}

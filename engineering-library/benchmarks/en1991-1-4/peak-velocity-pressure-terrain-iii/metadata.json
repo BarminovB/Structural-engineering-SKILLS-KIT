@@ -1,0 +1,51 @@
+{
+  "benchmark_id": "EN1991-1-4-QP-TERRAIN-III-001",
+  "title": "Peak velocity pressure at 15 m — terrain category III",
+  "discipline": "wind_actions",
+  "standard": "EN 1991-1-4:2005+A1:2010",
+  "standard_generation": "first_generation",
+  "national_annex_basis": "CEN recommended values only; no National Annex overrides applied",
+  "status": "ci_passed_engineering_verification_pending",
+  "scope": "Calculation of qp(z) for flat terrain, terrain category III, at z = 15 m, with supplied basic wind velocity vb.",
+  "inputs_file": "input.json",
+  "methodology_file": "methodology.md",
+  "independent_implementation": "reference_calculation.py",
+  "tests_file": "test_benchmark.py",
+  "reference_tests_file": "test_reference.py",
+  "verification_report": "verification_report.md",
+  "units": {"length":"m","velocity":"m/s","density":"kg/m3","pressure":"N/m2"},
+  "expected_results": {
+    "kr": 0.21538933156341294,
+    "cr": 0.8426080201998621,
+    "vm_m_per_s": 21.907808525196415,
+    "Iv": 0.25562221863533147,
+    "qb_N_per_m2": 422.5,
+    "qp_N_per_m2": 836.7231081326404,
+    "qp_kN_per_m2": 0.8367231081326404
+  },
+  "tolerances": {"independent_formula_relative":1e-10,"library_comparison_relative":1e-9},
+  "sources": [
+    {
+      "type": "official_eurocodes_jrc_hosted_worked_example",
+      "title": "Example: Determination of loads on a building envelope (SX016a-EN-EU)",
+      "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/SX016a-EN-EU.pdf",
+      "relevant_pages": [2,3,4],
+      "use": "Corroborates first-generation equations, terrain parameters, recommended kI and rho, and calculation sequence. Not a substitute for the licensed normative text."
+    },
+    {
+      "type": "normative_standard_reference",
+      "title": "EN 1991-1-4:2005+A1:2010",
+      "clauses": ["4.2","4.3.2","4.4","4.5"],
+      "equations": ["4.4","4.5","4.7","4.8","4.10"],
+      "note": "Consult the applicable licensed standard and National Annex."
+    }
+  ],
+  "limitations": [
+    "First-generation EN 1991-1-4 recommended procedure only.",
+    "No National Annex deviations or Finland-specific NDPs verified.",
+    "Flat terrain only, co = 1.0; no orographic amplification.",
+    "Supplied vb; no national wind map calculation.",
+    "No pressure coefficients, structural factors, or member actions.",
+    "Does not establish general engineering approval of EurocodePy."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "standard": "EN 1993-1-1:2005+A1:2014",
+  "national_annex": "Not applicable to the basic Table 5.2 classification limits used here; no NA override",
+  "section": "IPE300",
+  "steel_grade": "S235",
+  "fy_MPa": 235.0,
+  "geometry_mm": {
+    "h": 300.0,
+    "b": 150.0,
+    "tw": 7.1,
+    "tf": 10.7,
+    "r": 15.0
+  },
+  "load_cases": [
+    {
+      "id": "pure_major_axis_bending",
+      "NEd_kN": 0.0,
+      "MyEd_kNm": 100.0,
+      "expected_web_stress_state": {"alpha": 0.5, "psi": -1.0},
+      "expected_parts": {"web": 1, "flange": 1},
+      "expected_section_class": 1
+    },
+    {
+      "id": "uniform_axial_compression_low_force",
+      "NEd_kN": 100.0,
+      "MyEd_kNm": 0.0,
+      "expected_web_stress_state": {"alpha": 1.0, "psi": 1.0},
+      "expected_parts": {"web": 2, "flange": 1},
+      "expected_section_class": 2,
+      "purpose": "Diagnostic case: classification under uniform compression should not become more favourable merely because the compressive force is small."
+    },
+    {
+      "id": "uniform_axial_compression_high_force_control",
+      "NEd_kN": 800.0,
+      "MyEd_kNm": 0.0,
+      "expected_web_stress_state": {"alpha": 1.0, "psi": 1.0},
+      "expected_parts": {"web": 2, "flange": 1},
+      "expected_section_class": 2
+    }
+  ],
+  "geometry_source": "IPE300 dimensions independently corroborated by British Steel and ArcelorMittal product catalogues; EurocodePy catalogue is also checked against these values."
+}

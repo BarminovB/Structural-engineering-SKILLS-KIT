@@ -1,0 +1,107 @@
+name: EurocodePy 2027.1.0 audit
+
+on:
+  push:
+    branches: [main, WIP]
+    paths:
+      - ".github/workflows/eurocodepy-2027.1.0-audit.yml"
+      - "engineering-library/evaluations/eurocodepy/2027.1.0/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eurocodepy-2027.1.0-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Python 3.12 — pinned upstream test suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out SESK audit records
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare audit log directory
+        run: mkdir -p audit-logs
+
+      - name: Clone and verify exact EurocodePy release
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch v2027.1.0 \
+            https://github.com/pcachim/eurocodepy.git "$RUNNER_TEMP/eurocodepy"
+          actual="$(git -C "$RUNNER_TEMP/eurocodepy" rev-parse HEAD)"
+          expected="4c71b52b78f148bd110cd98d281c27e23c35e826"
+          printf 'Expected commit: %s\nActual commit:   %s\n' "$expected" "$actual" | tee audit-logs/source-pin.txt
+          test "$actual" = "$expected"
+
+      - name: Install pinned source package and declared test dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/eurocodepy"
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]" 2>&1 | tee "$GITHUB_WORKSPACE/audit-logs/install.log"
+          python --version | tee "$GITHUB_WORKSPACE/audit-logs/python-version.txt"
+          python -m pip freeze > "$GITHUB_WORKSPACE/audit-logs/pip-freeze.txt"
+
+      - name: Run upstream pytest suite
+        id: upstream-tests
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          cd "$RUNNER_TEMP/eurocodepy"
+          python -m pytest -q tests 2>&1 | tee "$GITHUB_WORKSPACE/audit-logs/upstream-pytest.log"
+
+      - name: Run SESK known-defect probes
+        id: defect-probes
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          cd "$RUNNER_TEMP/eurocodepy"
+          python -m pytest -q \
+            "$GITHUB_WORKSPACE/engineering-library/evaluations/eurocodepy/2027.1.0/test_loadtype_regression.py" \
+            2>&1 | tee "$GITHUB_WORKSPACE/audit-logs/loadtype-regression.log"
+
+      - name: Record audit outcome
+        if: always()
+        shell: bash
+        env:
+          UPSTREAM_OUTCOME: ${{ steps.upstream-tests.outcome }}
+          DEFECT_PROBE_OUTCOME: ${{ steps.defect-probes.outcome }}
+        run: |
+          {
+            echo "Upstream pytest outcome: $UPSTREAM_OUTCOME"
+            echo "SESK defect probe outcome: $DEFECT_PROBE_OUTCOME"
+          } | tee audit-logs/outcome.txt
+
+      - name: Upload audit logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eurocodepy-2027.1.0-python312-audit
+          path: audit-logs/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Fail job if upstream suite or diagnostic probes failed unexpectedly
+        if: always()
+        shell: bash
+        env:
+          UPSTREAM_OUTCOME: ${{ steps.upstream-tests.outcome }}
+          DEFECT_PROBE_OUTCOME: ${{ steps.defect-probes.outcome }}
+        run: |
+          test "$UPSTREAM_OUTCOME" = "success"
+          test "$DEFECT_PROBE_OUTCOME" = "success"

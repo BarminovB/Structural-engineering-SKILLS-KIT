@@ -1,0 +1,52 @@
+name: EurocodePy wind qp benchmark
+
+on:
+  push:
+    branches: [main, WIP]
+    paths:
+      - ".github/workflows/eurocodepy-wind-qp-benchmark.yml"
+      - "engineering-library/benchmarks/en1991-1-4/peak-velocity-pressure-terrain-iii/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eurocodepy-wind-qp-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    name: Python 3.12 — independent qp(z) benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out SESK benchmark
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Clone and verify exact EurocodePy release
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch v2027.1.0 \
+            https://github.com/pcachim/eurocodepy.git "$RUNNER_TEMP/eurocodepy"
+          actual="$(git -C "$RUNNER_TEMP/eurocodepy" rev-parse HEAD)"
+          expected="4c71b52b78f148bd110cd98d281c27e23c35e826"
+          printf 'Expected commit: %s\nActual commit:   %s\n' "$expected" "$actual"
+          test "$actual" = "$expected"
+
+      - name: Install pinned package and test dependencies
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/eurocodepy"
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+
+      - name: Run independent engineering benchmark
+        run: |
+          python -m pytest -q "$GITHUB_WORKSPACE/engineering-library/benchmarks/en1991-1-4/peak-velocity-pressure-terrain-iii/test_benchmark.py"

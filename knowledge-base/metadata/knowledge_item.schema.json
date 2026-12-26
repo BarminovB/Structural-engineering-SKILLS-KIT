@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/sesk/knowledge_item.schema.json",
+  "title": "SESK Knowledge Item",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "discipline",
+    "source",
+    "verification_status",
+    "version"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "discipline": { "type": "string" },
+    "standard": { "type": ["string", "null"] },
+    "edition": { "type": ["string", "null"] },
+    "national_annex": { "type": ["string", "null"] },
+    "locator": {
+      "type": ["object", "null"],
+      "properties": {
+        "clause": { "type": ["string", "null"] },
+        "table": { "type": ["string", "null"] },
+        "figure": { "type": ["string", "null"] },
+        "page": { "type": ["integer", "null"], "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "units": { "type": ["string", "null"] },
+    "source": {
+      "type": "object",
+      "required": ["source_class", "reference"],
+      "properties": {
+        "source_class": {
+          "enum": [
+            "normative",
+            "official_explanatory",
+            "peer_reviewed",
+            "textbook",
+            "independently_derived",
+            "ai_generated_interpretation"
+          ]
+        },
+        "reference": { "type": "string", "minLength": 1 },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "accessed_date": { "type": ["string", "null"], "format": "date" }
+      },
+      "additionalProperties": true
+    },
+    "extraction_method": { "type": ["string", "null"] },
+    "verification_status": {
+      "enum": ["draft", "reviewed", "verified", "approved"]
+    },
+    "reviewer": { "type": ["string", "null"] },
+    "verification_date": { "type": ["string", "null"], "format": "date" },
+    "version": { "type": "string", "minLength": 1 },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "intended_scope": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}

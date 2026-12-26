@@ -1,0 +1,19 @@
+{
+  "standard": "EN 1991-1-4:2005+A1:2010",
+  "national_annex": "CEN recommended values; no country-specific NA",
+  "terrain_category": "III",
+  "z_m": 15.0,
+  "z_min_m": 5.0,
+  "z_0_m": 0.3,
+  "z_0_II_m": 0.05,
+  "v_b_m_per_s": 26.0,
+  "c_o": 1.0,
+  "k_I": 1.0,
+  "rho_kg_per_m3": 1.25,
+  "notes": [
+    "z is above z_min and below z_max = 200 m.",
+    "Flat terrain is assumed, hence c_o = 1.0.",
+    "vb is a test input, not a Finland design wind speed.",
+    "Terrain category III parameters: z0 = 0.3 m and zmin = 5 m."
+  ]
+}

@@ -1,0 +1,41 @@
+name: Independent reference tests
+# Runs the benchmark reference implementations only. No third-party engineering package is installed.
+
+on:
+  push:
+    branches: [main, WIP]
+    paths:
+      - ".github/workflows/independent-reference-tests.yml"
+      - "engineering-library/benchmarks/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: independent-reference-tests-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  reference:
+    name: Python 3.12 — independent reference calculations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out SESK benchmarks
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python -m pip install "pytest==9.2.0"
+
+      # One pytest process per benchmark: the packages share module file names.
+      - name: Run EN 1991-1-4 reference tests
+        run: python -m pytest -q engineering-library/benchmarks/en1991-1-4/peak-velocity-pressure-terrain-iii/test_reference.py
+
+      - name: Run EN 1993-1-1 reference tests
+        run: python -m pytest -q engineering-library/benchmarks/en1993-1-1/cross-section-classification-ipe300-s235/test_reference.py

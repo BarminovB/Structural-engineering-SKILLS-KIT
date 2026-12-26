@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "review_date": "2026-12-26",
+  "notice": "Public-information and source-level screening only. No package is approved for engineering design use.",
+  "packages": [
+    {
+      "id": "eurocodepy",
+      "name": "eurocodepy",
+      "repository": "https://github.com/pcachim/eurocodepy",
+      "pypi": "https://pypi.org/project/eurocodepy/",
+      "audited_release": "2027.1.0",
+      "audited_tag": "v2027.1.0",
+      "audited_commit": "4c71b52b78f148bd110cd98d281c27e23c35e826",
+      "status": "rejected",
+      "candidate_role": [],
+      "license_status": "package_declares_lgpl_3_or_later_file_headers_need_clarification",
+      "license_observed_release": "LGPL-3.0-or-later in pyproject.toml and LGPLv3 in LICENSE.md",
+      "license_observed_file_headers": "Several inspected modules retain SPDX-License-Identifier: MIT headers",
+      "requires_deep_audit": false,
+      "approved_scopes": [],
+      "known_open_questions": [
+        "Historical audit findings are retained in the evaluation record; no further maintainer investigation is required for SESK adoption because the package is rejected."
+      ],
+      "known_scope_exclusions": [
+        "No EC2 member ULS/SLS design checks in v2027.1.0",
+        "No complete EC3 member design workflow",
+        "No bundled EU-27 National Annex set",
+        "No automatic unit conversion enforced by calculation functions"
+      ],
+      "evaluation_record": "engineering-library/evaluations/eurocodepy/2027.1.0/LIBRARY_EVALUATION.md",
+      "test_status": "upstream_tests_passed_known_api_defects_reproduced",
+      "last_test_run": {
+        "date": "2026-12-26",
+        "workflow_run_id": 51984124912,
+        "workflow_run_url": "https://github.com/BarminovB/Structural-engineering-SKILLS-KIT/actions/runs/51984124912",
+        "runner": "ubuntu-24.04",
+        "python": "3.12.16",
+        "source_commit": "4c71b52b78f148bd110cd98d281c27e23c35e826",
+        "upstream_pytest": "349 passed",
+        "sesk_diagnostic_probes": "2 xfailed as expected",
+        "independent_engineering_benchmarks": "not run"
+      },
+      "benchmark_status": "historical_diagnostic_evidence_only_not_an_approved_dependency",
+      "benchmarks": [
+        {
+          "benchmark_id": "EN1991-1-4-QP-TERRAIN-III-001",
+          "scope": "First-generation EN 1991-1-4 CEN-recommended qp(z), flat terrain III, z=15 m",
+          "workflow_run_id": 51984969679,
+          "workflow_run_url": "https://github.com/BarminovB/Structural-engineering-SKILLS-KIT/actions/runs/51984969679",
+          "python": "3.12.16",
+          "result": "6 passed",
+          "expected_qp_N_per_m2": 836.7231081326404,
+          "status": "ci_passed_wind_pressure_verification_pending"
+        },
+        {
+          "benchmark_id": "EN1993-1-1-CLASS-IPE300-S235-001",
+          "scope": "First-generation EN 1993-1-1 §5.5/Table 5.2; IPE300 S235; pure major-axis bending and pure uniform compression",
+          "workflow_run_id": 51989740509,
+          "workflow_run_url": "https://github.com/BarminovB/Structural-engineering-SKILLS-KIT/actions/runs/51989740509",
+          "python": "3.12.16",
+          "result": "24 passed, 5 xfailed",
+          "status": "ci_passed_with_probable_defect_classification_verification_pending",
+          "expected_pure_bending_section_class": 1,
+          "expected_uniform_compression_section_class": 2,
+          "diagnostic": {
+            "NEd_kN": 100,
+            "MEd_kNm": 0,
+            "observed_alpha_web": 0.6205431868870228,
+            "expected_alpha_web": 1,
+            "observed_section_class": 1,
+            "expected_section_class": 2
+          },
+          "diagnostic_sweep": {
+            "NEd_kN": [
+              1,
+              10,
+              100,
+              300,
+              800,
+              1500
+            ],
+            "expected_alpha_web": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "expected_section_class": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "observed_behavior": "strict xfail at 1, 10, 100 and 300 kN; pass at 800 and 1500 kN"
+          },
+          "additional_independent_case": {
+            "section": "IPE500",
+            "steel_grade": "S235",
+            "source": "SteelConstruction.info / Steel Alliance, Multi-Storey Steel Buildings Part 8, Worked Example 4",
+            "expected_section_class": 3,
+            "observed_at_NEd_100_kN_MEd_0": {
+              "alpha_web": 0.5489657455230619,
+              "section_class": 1
+            },
+            "result": "strict xfail; package discrepancy reproduced on second section geometry"
+          }
+        }
+      ],
+      "decision_date": "2026-12-26",
+      "decision_reason": [
+        "SESK decision: do not use or integrate EurocodePy.",
+        "The exact audited release reproduced multiple API defects and a probable EC3 pure-compression classification defect across IPE300 and IPE500 cases.",
+        "The package-level LGPL declaration and legacy MIT file headers remain unresolved.",
+        "The project has adopted an independently developed engineering-calculation approach; this package is not required for the Skills Kit."
+      ],
+      "integration_policy": "Rejected for SESK use. Retain the evaluation and benchmark evidence for historical traceability only. Do not add as a runtime or development dependency, import its calculation functions, copy/adapt its source, or use its outputs as calculation authority."
+    },
+    {
+      "id": "concreteproperties",
+      "name": "concreteproperties",
+      "repository": "https://github.com/robbievanleeuwen/concrete-properties",
+      "documentation": "https://concrete-properties.readthedocs.io/",
+      "pypi": "https://pypi.org/project/concreteproperties/",
+      "status": "candidate",
+      "candidate_role": [
+        "reinforced_concrete_section_analysis",
+        "moment_curvature",
+        "interaction_diagrams"
+      ],
+      "license_status": "reported_mit_pending_exact_release_check",
+      "requires_deep_audit": true,
+      "approved_scopes": [],
+      "known_open_questions": [
+        "Inspect strain compatibility and constitutive models",
+        "Determine what is generic section analysis versus code-specific design",
+        "Benchmark gross, cracked, ultimate, moment-curvature and interaction results"
+      ]
+    },
+    {
+      "id": "pynitefea",
+      "name": "PyNiteFEA",
+      "repository": "https://github.com/JWock82/Pynite",
+      "status": "candidate",
+      "candidate_role": [
+        "3d_structural_finite_element_analysis"
+      ],
+      "license_status": "reported_mit_pending_exact_release_check",
+      "requires_deep_audit": true,
+      "approved_scopes": [],
+      "known_open_questions": [
+        "Inspect beam-column element formulation and degrees of freedom",
+        "Verify P-Delta and stability implementation",
+        "Benchmark determinate and indeterminate frames",
+        "Assess load combinations, releases, convergence and limitations"
+      ]
+    },
+    {
+      "id": "sectionproperties",
+      "name": "sectionproperties",
+      "repository": "https://github.com/robbievanleeuwen/sectionproperties",
+      "documentation": "https://sectionproperties.readthedocs.io/",
+      "pypi": "https://pypi.org/project/sectionproperties/",
+      "status": "candidate",
+      "candidate_role": [
+        "cross_section_finite_element_analysis",
+        "section_properties",
+        "stress_visualization"
+      ],
+      "license_status": "reported_mit_pending_exact_release_check",
+      "requires_deep_audit": true,
+      "approved_scopes": [],
+      "known_open_questions": [
+        "Audit mesh generation and convergence sensitivity",
+        "Verify torsion and warping property calculations",
+        "Benchmark standard and arbitrary cross-sections"
+      ]
+    }
+  ]
+}
