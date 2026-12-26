@@ -1,0 +1,101 @@
+# Verification report: EC3 cross-section resistance pilot
+
+**Benchmark:** SESK-PILOT-EC3-XS-001  
+**Status:** Draft - Engineering Verification Pending  
+**Status date:** 2026-12-27
+
+## 1. What was verified
+
+| Item | Evidence | Result |
+|---|---|---|
+| Section property expressions | Numerical integration of the same shape, IPE300, IPE450, IPE500, HEM500 | Agreement within 0.01 % |
+| Section properties | Published profile table for IPE300, IPE450, IPE500 | Largest deviation 0.015 % (Wpl,z of IPE300) |
+| HEM 500 properties | Published benchmark values A, Wpl,y, Av,z | Agreement within 0.01 % |
+| Classification | Published classes for IPE300 S235, IPE500 S235, IPE500 S355, IPE450 S355 under the published actions | Reproduced |
+| Resistance formulas | Published values for Npl,Rd, Mc,y,Rd and Vpl,z,Rd from six worked examples | Agreement within 0.2 % |
+| Bending, shear and axial force | Published benchmark HEM500 S235, N = 5000 kN, My = 450 kNm, Vz = 1400 kN | Reproduced, see section 3 |
+| Scope limits | Rejected input for Class 4, unsupported grade, tension, negative actions | All rejected |
+
+## 2. Test execution
+
+Local run on 2026-12-27: 66 passed, Python 3.12.10, pytest 9.2.0, from the
+repository root with `python -m pytest -q pilot/ec3-cross-section`. The run
+used no third-party engineering package.
+
+Continuous integration, workflow "Independent reference tests", run 52018593294
+on commit 07e6622, 2026-12-26 22:32 UTC: the job "Python 3.12 - independent
+reference calculations" completed with success, including the step "Run the
+pilot test suite". Acceptance criterion AC-1 (all tests pass on Python 3.12 in
+continuous integration) is met by this run.
+
+A passing run is evidence that the tests pass; it is not engineering
+verification. Acceptance criterion AC-8 remains open, see section 5.
+
+## 3. Published benchmark for bending, shear and axial force
+
+| Quantity | Published | Pilot | Deviation |
+|---|---:|---:|---:|
+| Npl,Rd (kN) | 8091 | 8091.0 | 0.00 % |
+| Mc,y,Rd (kNm) | 1667 | 1667.2 | +0.01 % |
+| Vpl,z,Rd (kN) | 1757 | 1757.0 | 0.00 % |
+| rho | 0.352 | 0.352 | < 0.1 % |
+| My,V,Rd (kNm) | 1581 | 1581.4 | +0.03 % |
+| NV,Rd (kN) | 7018.6 | 7018.6 | 0.00 % |
+| MN,y,Rd (kNm) | 531 | 531.7 | +0.13 % |
+| NEd / NV,Rd | 0.712 | 0.712 | 0.00 % |
+| Vz,Ed / Vpl,Rd | 0.797 | 0.797 | 0.00 % |
+| My,Ed / MN,y,Rd | 0.846 | 0.846 | 0.00 % |
+
+The published source notes that different software reports different combined
+utilisation factors for this case (0.846 for the reference calculation, 0.952
+for the software's own interaction, 1.04 for the simplified criterion). The
+pilot reports the individual ratios and does not compute a combined factor.
+
+## 4. Discrepancies and observations
+
+1. **Section properties in the published worked examples.** Two worked
+   examples use A = 11600 mm2 and Av = 6035 mm2 for IPE 500, against 11552
+   and 5987 mm2 from the nominal dimensions (-0.41 % and -0.80 %). The
+   resistance formulas were checked with the examples' own values; the pilot
+   uses its own geometry model. With the pilot's Av,z the shear resistance of
+   IPE 500 S355 is 1227 kN against 1237 kN in the example.
+2. **Web classification route.** One published example classifies a web with
+   alpha = 0.55 using the expression 396 epsilon / (13 alpha - 1), which
+   Table 5.2 prints for alpha <= 0.5. The expression for alpha > 0.5 gives
+   53.2 against 52.1. Both give Class 1.
+3. **Discontinuity at alpha = 0.5.** The Class 2 limit is 82.91 epsilon from
+   the alpha <= 0.5 expression and 83 epsilon from the other one. The pilot
+   uses the alpha >= 0.5 expression at alpha = 0.5.
+4. **Web fully compressed.** For NEd >= fy c tw the pilot uses the
+   pure-compression limits. The standard does not define this case.
+5. **Bending with shear and axial force.** The forms for NV,Rd and for the
+   threshold of 6.2.9.1(4) under shear follow the published reference
+   example, not an explicit standard expression.
+6. **Class 3 with shear.** The shear reduction is applied to the whole stress
+   check, which is conservative.
+
+## 5. Engineering decision
+
+No approval is granted. The pilot reproduces the published evidence it was
+tested against, but:
+
+- the Table 5.2 limits and the clause formulas were transcribed from
+  secondary sources and have not been confirmed against the licensed standard;
+- the route for combined bending and compression is a documented choice, not
+  a standard requirement;
+- no engineer has reviewed the results.
+
+The status remains **Draft - Engineering Verification Pending** until an
+engineer confirms the transcribed values and the route decisions and records
+that review.
+
+## 6. Limitations
+
+The scope limitations are listed in `metadata.json` and repeated in every
+calculation report.
+
+## 7. Reference files
+
+The PDF files consulted are kept outside the repository on the
+author's workstation and are not part of the project. They are recorded
+in `metadata.json`.

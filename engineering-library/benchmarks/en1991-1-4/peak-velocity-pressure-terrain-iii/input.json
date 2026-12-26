@@ -13,7 +13,7 @@
   "notes": [
     "z is above z_min and below z_max = 200 m.",
     "Flat terrain is assumed, hence c_o = 1.0.",
-    "vb is a test input, not a Finland design wind speed.",
+    "vb is a test input, not a design wind speed for any specific country.",
     "Terrain category III parameters: z0 = 0.3 m and zmin = 5 m."
   ]
 }

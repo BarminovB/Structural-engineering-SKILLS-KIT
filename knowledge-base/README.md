@@ -36,8 +36,8 @@ See `metadata/knowledge_item.schema.json` for the initial machine-readable schem
 
 ## Visual data
 
-Always retain the original source figure or drawing. A digitized curve must include calibration points, axis types and units, extracted data, method, and uncertainty. Digitized data must not silently replace an official formula or table.
+Store a source figure or drawing only where the rights for that exact item permit it; the default is to link to the source and not to store the file. Where a curve is digitized, record calibration points, axis types and units, extracted data, method, and uncertainty. Digitized data must not silently replace an official formula or table.
 
 ## Retrieval
 
-Local search and structured queries are primary. A local RAG/vector index may support discovery, but retrieval similarity does not verify the content. The calculation engine must consume only explicitly approved data records.
+Local search and structured queries are primary. Retrieval similarity does not verify the content, and the calculation engine must consume only explicitly approved data records. A local RAG/vector index is a deferred option, not a current component.

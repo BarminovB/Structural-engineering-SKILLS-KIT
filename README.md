@@ -26,7 +26,7 @@ The primary deliverable is the **Skills Kit**. SESK is not intended to become a 
 ## Core principles
 
 1. **Skills first:** every major repository component must directly support creating, verifying or documenting engineering applications.
-2. **Model independent:** use the same canonical skills with Codex, Claude Code, Gemini CLI, Qwen or other compatible agents.
+2. **Model independent:** use the same canonical skills with any compatible coding agent, for example Codex, Gemini CLI or Qwen.
 3. **Engineering traceability:** Standard → Clause → Equation → Methodology → Algorithm → Implementation → Verification.
 4. **Independent calculation logic:** do not rely on an external engineering package as the authority for a design result.
 5. **Evidence-based verification:** passing software tests or agreement between models is not, by itself, engineering verification.

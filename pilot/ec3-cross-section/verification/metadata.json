@@ -1,0 +1,144 @@
+{
+  "benchmark_id": "SESK-PILOT-EC3-XS-001",
+  "title": "Cross-section resistance of rolled I/H sections to EN 1993-1-1:2005",
+  "status": "draft_engineering_verification_pending",
+  "status_date": "2026-12-27",
+  "scope": "Cross-section classification and resistances of rolled doubly symmetric I and H sections with equal flanges, steel grades S235, S275 and S355, under axial compression, major-axis bending and vertical shear, using CEN recommended values.",
+  "standard": "EN 1993-1-1:2005",
+  "standard_generation": "first_generation",
+  "national_annex_basis": "CEN recommended values only; no National Annex is applied",
+  "partial_factors": {"gamma_M0": 1.0},
+  "shear_area_factor_eta": 1.2,
+  "units": {
+    "length": "mm",
+    "area": "mm2",
+    "section_modulus": "mm3",
+    "stress": "MPa",
+    "force": "kN",
+    "moment": "kNm"
+  },
+  "files": {
+    "design_specification": "docs/design_specification.md",
+    "methodology": "verification/methodology.md",
+    "independent_reference": "verification/reference_geometry.py",
+    "tests": "tests/",
+    "verification_report": "verification/verification_report.md"
+  },
+  "expected_results": {
+    "section_properties_vs_integration": {
+      "sections": ["IPE300", "IPE450", "IPE500", "HEM500"],
+      "tolerance_relative": 1e-4
+    },
+    "section_properties_vs_published_table": {
+      "IPE300_S235": {
+        "A": 5381.0, "Iy": 83.56e6, "Iz": 6.038e6, "Wel_y": 557.1e3,
+        "Wpl_y": 628.4e3, "Wel_z": 80.50e3, "Wpl_z": 125.2e3, "Av_z": 2568.0
+      },
+      "IPE450_S235": {"A": 9882.0, "Wpl_y": 1702.0e3, "Av_z": 5085.0},
+      "IPE500_S235": {
+        "A": 11552.0, "Iy": 482.0e6, "Iz": 21.42e6, "Wel_y": 1928.0e3,
+        "Wpl_y": 2194.0e3, "Wel_z": 214.2e3, "Wpl_z": 335.9e3, "Av_z": 5987.0
+      },
+      "tolerance_relative": 1e-3
+    },
+    "classification": {
+      "IPE300_S235_pure_bending": {"web": 1, "flange": 1, "section": 1},
+      "IPE300_S235_pure_compression": {"web": 2, "flange": 1, "section": 2},
+      "IPE500_S235_pure_compression": {"web": 3, "flange": 1, "section": 3},
+      "IPE500_S355_pure_bending": {"web": 1, "flange": 1, "section": 1},
+      "IPE450_S355_N127_M356": {"web": 1, "flange": 1, "section": 1}
+    },
+    "HEM500_S235_N5000_M450_V1400": {
+      "N_pl_Rd_kN": 8091.0,
+      "M_c_y_Rd_kNm": 1667.0,
+      "V_pl_z_Rd_kN": 1757.0,
+      "rho": 0.352,
+      "M_y_V_Rd_kNm": 1581.0,
+      "N_V_Rd_kN": 7018.6,
+      "M_N_y_Rd_kNm": 531.0,
+      "utilisation_N": 0.712,
+      "utilisation_V": 0.797,
+      "utilisation_M": 0.846,
+      "tolerance_relative": 2e-3
+    }
+  },
+  "sources": [
+    {
+      "id": "eurocodeapplied_profile_table",
+      "type": "online_section_property_table",
+      "title": "Table of design properties for flanged steel profiles (IPE, HEA, HEB, HEM)",
+      "publisher": "eurocodeapplied.com",
+      "url": "https://eurocodeapplied.com/design/en1993/ipe-hea-heb-hem-design-properties",
+      "stated_standard_basis": "EN 1993-1-1:2005+AC2:2009, sections 6.2 and 6.3; geometry to EN 10365",
+      "access_date": "2026-12-27",
+      "use": "Published section properties used as comparison values for IPE300, IPE450 and IPE500.",
+      "rights_status": "unresolved_link_and_cite",
+      "rights_note": "Site carries a copyright notice and no reuse licence. Only a small set of factual values is used, with attribution; no text, table layout or figure is reproduced."
+    },
+    {
+      "id": "steel_alliance_msb_part8",
+      "type": "published_worked_examples",
+      "title": "Steel Buildings in Europe. Multi-Storey Steel Buildings. Part 8: Design software - Section Capacity",
+      "publisher": "Steel Alliance (ArcelorMittal, Peiner Traeger, Corus), prepared by CTICM and SCI",
+      "date": "2010-02",
+      "url": "https://steelconstruction.info/upload/Wiki-Files/8/8f/SBE_MS8.pdf",
+      "access_date": "2026-12-27",
+      "use": "Worked Examples 1, 2, 4 and 5: classification and resistances for IPE 500 and IPE 450. Used as comparison values.",
+      "rights_status": "unresolved_link_and_cite",
+      "rights_note": "Hosted by SteelConstruction.info, whose site-level permission covers material owned by BCSA, SCI or Tata Steel Europe only; ownership of this publication is not established. No text or figure is reproduced."
+    },
+    {
+      "id": "sci_p362",
+      "type": "design_guide",
+      "title": "Steel Building Design: Concise Eurocodes. SCI Publication P362",
+      "authors": "M. E. Brettle, D. G. Brown",
+      "publisher": "The Steel Construction Institute",
+      "date": "2009",
+      "isbn": "978 1 85942 194 9",
+      "url": "https://steelconstruction.info/upload/Wiki-Files/6/6a/SCI_P362.pdf",
+      "access_date": "2026-12-27",
+      "use": "Reproduction of Table 5.2 and of clauses 6.2.8 to 6.2.10 used to transcribe the classification limits and to confirm the resistance formulas.",
+      "rights_status": "permission_required_for_reproduction",
+      "rights_note": "The publication states that it may not be reproduced without written permission. It is cited and linked only; the transcribed limit values are standard formulas and are pending confirmation against the licensed standard."
+    },
+    {
+      "id": "sofistik_dce_en20",
+      "type": "software_verification_example",
+      "title": "Verification Manual, DCE-EN20: Design of a Steel I-section for Bending, Shear and Axial Force",
+      "publisher": "SOFiSTiK AG",
+      "date": "2023",
+      "url": "https://docs.sofistik.com/2023/en/verification/_static/verification/pdf/dce-en20.pdf",
+      "access_date": "2026-12-27",
+      "use": "Complete bending, shear and axial force calculation for HEM 500 S235 used as the reference benchmark.",
+      "rights_status": "permission_required_for_reproduction",
+      "rights_note": "The manual states that no part may be copied or reproduced without written permission. It is cited and linked only; no text or figure is reproduced."
+    },
+    {
+      "id": "en_1993_1_1_2005",
+      "type": "normative_standard_reference",
+      "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures - Part 1-1",
+      "clauses": ["5.5", "Table 5.2", "6.2.4", "6.2.5", "6.2.6", "6.2.8", "6.2.9", "6.2.10"],
+      "use": "Normative basis of the calculation.",
+      "rights_status": "licensed_standard_not_accessed",
+      "rights_note": "The licensed text was not consulted. Limit values and formulas were transcribed from the secondary sources above and require confirmation against the standard."
+    }
+  ],
+  "local_reference_copies": {
+    "note": "The PDF files consulted are stored outside the repository on the author's workstation and are not part of the project.",
+    "files": [
+      "_refs/sci-p362/SCI_P362.pdf",
+      "_refs/sbe-ms8/SBE_MS8.pdf",
+      "_refs/sofistik-dce-en20/dce-en20.pdf",
+      "_refs/eurocodeapplied-verification/verification.pdf"
+    ]
+  },
+  "limitations": [
+    "Cross-section resistance only; member buckling, lateral-torsional buckling, shear buckling and web crippling are not checked.",
+    "Class 4 cross-sections, tension, minor-axis and biaxial bending, and steel grades other than S235, S275 and S355 are not supported.",
+    "CEN recommended values only; no National Annex is applied.",
+    "Table 5.2 limits and clause formulas are transcribed from secondary sources and are pending confirmation against the licensed standard.",
+    "The route for the web under combined bending and compression follows the alpha and psi formulas printed with Table 5.2; the standard does not prescribe a single route (SCI Advisory Desk AD 407).",
+    "The axial resistance reduced for shear and the interaction threshold under bending, shear and axial force follow the published reference example, not an explicit standard expression.",
+    "No engineering verification has been recorded; the status is Draft."
+  ]
+}

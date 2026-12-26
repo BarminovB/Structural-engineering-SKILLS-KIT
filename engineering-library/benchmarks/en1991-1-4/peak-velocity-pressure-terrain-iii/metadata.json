@@ -42,7 +42,7 @@
   ],
   "limitations": [
     "First-generation EN 1991-1-4 recommended procedure only.",
-    "No National Annex deviations or Finland-specific NDPs verified.",
+    "No National Annex deviations verified; CEN recommended values only.",
     "Flat terrain only, co = 1.0; no orographic amplification.",
     "Supplied vb; no national wind map calculation.",
     "No pressure coefficients, structural factors, or member actions.",

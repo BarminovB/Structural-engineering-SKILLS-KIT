@@ -1,6 +1,16 @@
-# Engineering Library Registry
+# Engineering Library
 
-This directory contains evaluations, adapter specifications, and approved integration records for third-party engineering and numerical packages.
+Evaluations of third-party engineering and numerical packages, the package registry, and the benchmark packages that provide independent evidence for calculation implementations.
+
+## Contents
+
+```text
+engineering-library/
+  registry.json          status of every evaluated or candidate package
+  INITIAL_SCREENING.md   first-pass screening of candidate packages
+  evaluations/           scoped evaluation records, one per package and release
+  benchmarks/            benchmark packages; the package format is described in benchmarks/README.md at the repository root
+```
 
 ## Rules
 
@@ -11,21 +21,6 @@ This directory contains evaluations, adapter specifications, and approved integr
 - Record unsupported editions, National Annexes, and features.
 - Keep package-specific code behind adapters.
 
-## Suggested layout
+## Status
 
-```text
-engineering-library/
-  evaluations/
-    <package>/<version>/LIBRARY_EVALUATION.md
-  adapters/
-    <package>/
-      README.md
-      interface.py
-      tests/
-  materials/
-  sections/
-  connections/
-  design-data/
-```
-
-No external package is approved by this initial bootstrap.
+No external package is approved. EurocodePy is rejected and its evaluation is kept as a historical record. The other candidates in the registry have not been evaluated.
