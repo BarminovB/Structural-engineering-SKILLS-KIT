@@ -18,12 +18,18 @@
 
 ## 2. Test execution
 
-Local run on 2026-12-27: 54 passed, Python 3.12.10, pytest 9.2.0, from the
+Local run on 2026-12-27: 66 passed, Python 3.12.10, pytest 9.2.0, from the
 repository root with `python -m pytest -q pilot/ec3-cross-section`. The run
 used no third-party engineering package.
 
-Continuous integration has not run the pilot yet; no commit containing the
-pilot has been pushed.
+Continuous integration, workflow "Independent reference tests", run 52018593294
+on commit 07e6622, 2026-12-26 22:32 UTC: the job "Python 3.12 - independent
+reference calculations" completed with success, including the step "Run the
+pilot test suite". Acceptance criterion AC-1 (all tests pass on Python 3.12 in
+continuous integration) is met by this run.
+
+A passing run is evidence that the tests pass; it is not engineering
+verification. Acceptance criterion AC-8 remains open, see section 5.
 
 ## 3. Published benchmark for bending, shear and axial force
 
