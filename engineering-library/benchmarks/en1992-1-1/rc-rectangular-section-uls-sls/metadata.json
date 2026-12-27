@@ -2,7 +2,7 @@
   "benchmark_id": "SESK-EC2-RC-RECT-001",
   "title": "Reinforced concrete rectangular section ULS flexure/axial/shear and SLS crack width to EN 1992-1-1:2004",
   "discipline": "reinforced_concrete",
-  "status": "draft_engineering_verification_pending",
+  "status": "draft_reinforced_concrete_section_verification_pending",
   "status_date": "2026-12-27",
   "scope": "Table 3.1 concrete properties (C12/15 to C90/105), ULS bending with axial compression M_Rd(N_Ed) (3.1.7(1), 6.1), ULS flexural reinforcement design (3.1.7(3)), ULS shear resistance VRd,c and vertical stirrups Asw/s / VRd,max (6.2.2, 6.2.3), minimum reinforcement (9.2), and SLS cracked stresses and crack width wk (7.2, 7.3.4) using CEN recommended values.",
   "standard": "EN 1992-1-1:2004",

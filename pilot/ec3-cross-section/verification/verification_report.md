@@ -88,11 +88,12 @@ tested against, but:
   secondary sources and have not been confirmed against the licensed standard;
 - the route for combined bending and compression is a documented choice, not
   a standard requirement;
-- no engineer has reviewed the results.
+- independent elastoplastic FEM analysis / 2D stress-field integration of the
+  combined `N + My + Vz` yield interaction has not yet been executed.
 
-The status remains **Draft - Engineering Verification Pending** until an
-engineer confirms the transcribed values and the route decisions and records
-that review.
+The status remains **Draft - Engineering Verification Pending** until the
+transcribed values, the combined-loading route decisions and independent
+analytical / FEM verification evidence are confirmed and recorded.
 
 ## 6. Limitations
 
@@ -165,4 +166,6 @@ the rounding interval.
 This cross-check widens the evidence for the geometry model and the
 classification of rolled IPE sections. It does not change the status: the
 Table 5.2 values and the clause formulas are still transcribed from secondary
-sources and unconfirmed, and no engineer has reviewed the results.
+sources and unconfirmed against the licensed standard, and independent
+elastoplastic FEM verification of combined `N + My + Vz` interaction remains
+pending.

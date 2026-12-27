@@ -51,9 +51,10 @@
     },
     "extraction_method": { "type": ["string", "null"] },
     "verification_status": {
-      "enum": ["draft", "reviewed", "verified", "approved"]
+      "enum": ["draft", "evidence_checked", "verified", "approved"]
     },
-    "reviewer": { "type": ["string", "null"] },
+    "verification_method": { "type": ["string", "null"] },
+    "verification_evidence": { "type": ["string", "null"] },
     "verification_date": { "type": ["string", "null"], "format": "date" },
     "version": { "type": "string", "minLength": 1 },
     "limitations": { "type": "array", "items": { "type": "string" } },

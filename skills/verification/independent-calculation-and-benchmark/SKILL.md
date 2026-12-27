@@ -10,8 +10,8 @@ description: Use when an engineering calculation needs independent evidence, and
 Give an engineering calculation independent evidence, keep that evidence valid
 for as long as the calculation exists, and handle every discrepancy that
 appears. Verification is a permanent part of the project, not a final stage:
-it is repeated after every change and whenever a new case, source or reviewer
-raises a question.
+it is repeated after every change and whenever a new case, source or benchmark
+comparison exposes a question.
 
 The skill covers the verification package, the status of the calculation, and
 the discrepancy procedure. It does not define the calculation itself.
@@ -23,7 +23,8 @@ Use when:
 - a new calculation or a changed calculation is to be given a status;
 - a result disagrees with a published example, another implementation or a
   hand calculation;
-- a reviewer questions a value, a formula or a route decision;
+- an independent analytical, numerical or FEM check questions a value, a
+  formula or a route decision;
 - a new standard edition, source or scope is added;
 - a release is prepared and the evidence must be complete.
 
@@ -56,8 +57,9 @@ it to widen a tolerance until a test passes.
 1. **State the claim.** Scope, inputs, units, expected results and tolerance,
    each with its source. An expected value without a source is not evidence.
 2. **Build an independent reference.** It must not import the code under
-   test. Where practicable, use a different method: numerical integration
-   against closed-form expressions, a hand calculation against a library.
+   test. Where practicable, use a different method: numerical integration or
+   FEM analysis against closed-form expressions, a hand calculation against a
+   library.
 3. **Compare with published evidence.** Use published section tables,
    published classes and published worked examples. Record the published
    value, the computed value and the deviation.
@@ -91,8 +93,8 @@ it to widen a tolerance until a test passes.
    evidence to be rebuilt. Keep the regression tests so that an old result
    cannot return unnoticed.
 10. **Re-verify on a schedule.** At every release, after every change to a
-    source, and when a reviewer asks. Record the date and the outcome each
-    time.
+    source, and whenever the verification scope or benchmark suite expands.
+    Record the date and the outcome each time.
 
 ## 6. Expected output structure
 
@@ -138,7 +140,9 @@ The verification package is accepted when:
 - every boundary and every rejected case has a test;
 - the report separates test execution from engineering verification;
 - the status names its scope and date;
-- an engineer has recorded the review for any status above pending.
+- all defined verification criteria (confirmation against the licensed standard
+  and independent analytical, numerical or FEM benchmark evidence) are recorded
+  for any status above pending.
 
 The skill itself is validated by whether a discrepancy found late in a
 project can be reproduced, diagnosed and closed with the package alone.

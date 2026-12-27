@@ -8,8 +8,8 @@ description: Use when implementing or modifying Python calculation modules, data
 ## 1. Purpose and scope
 
 Write clear, deterministic, traceable Python code for structural engineering
-calculations so that an engineer can read each function alongside the design
-standard and verify what it computes.
+calculations so that each function can be audited directly alongside the design
+standard and verified independently.
 
 The skill covers Python language conventions for engineering modules: data
 models, units and sign conventions, clause docstrings, floating-point

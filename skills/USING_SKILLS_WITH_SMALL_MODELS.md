@@ -42,7 +42,7 @@ PARAMETER repeat_penalty 1.02
 3. **Use `references/*.json` as an executable gate after every module.** Do not rely on the model deciding to check its numbers. Run a short Python assertion against the skill's `references/*.json` immediately after each calculation module is written, and feed any `AssertionError` back before moving to the next file.
 4. **Forbid mental arithmetic and memory recall.** Instruct the model in the system prompt never to recall profile dimensions, normative tables or worked-example targets from weights, and never to `round()` intermediate floats.
 5. **Keep workspace isolation strict.** Run the model in a clean directory containing only the task brief and the required skill folder(s). Do not expose other packages or assessor scripts.
-6. **Zero self-approval.** The model must always mark outputs `Draft - Engineering Verification Pending` and `Not approved for design use.` Acceptance is judged externally by pytest, independent reference comparisons and human engineering review.
+6. **Zero self-approval.** The model must always mark outputs `Draft - Engineering Verification Pending` and `Not approved for design use.` Acceptance is judged externally by pytest, independent analytical or FEM reference benchmarks, and verification against the licensed normative standard.
 
 ## 4. Standard system prompt
 

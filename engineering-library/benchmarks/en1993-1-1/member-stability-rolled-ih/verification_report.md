@@ -1,7 +1,7 @@
 # Verification report: EN 1993-1-1 member stability benchmark and skill reference data
 
 **Benchmark:** SESK-EC3-MEMBER-STABILITY-001  
-**Status:** Draft - Engineering Verification Pending  
+**Status:** Draft - Member Stability Verification Pending  
 **Status date:** 2026-12-27
 
 ## 1. What was verified
@@ -77,7 +77,9 @@ engineering verification.
 
 ## 5. Engineering decision
 
-No approval is granted. All equations, curve selections and parameters were
-transcribed and cross-checked from secondary sources and have not yet been
-confirmed against the licensed `EN 1993-1-1:2005` text by a reviewing engineer.
-Status remains **Draft - Engineering Verification Pending**.
+No approval is granted. Equations, buckling curve selections and interaction
+factors were transcribed and cross-checked from secondary sources, and await
+direct clause confirmation against the licensed `EN 1993-1-1:2005` text and
+independent 3D eigenvalue / geometrically and materially nonlinear imperfect FEM
+analysis (`LBA` / `GMNIA` for `Mcr`, `It`, `Iw` and beam-column interaction).
+Status remains **Draft - Member Stability Verification Pending**.

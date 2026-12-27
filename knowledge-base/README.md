@@ -29,7 +29,7 @@ Every item should have a unique ID and, where applicable:
 - Source class and source identifier.
 - Units and sign convention.
 - Extraction method and extraction date.
-- Verification status and reviewer.
+- Verification status, method, and evidence reference.
 - Version, limitations, and intended scope.
 
 See `metadata/knowledge_item.schema.json` for the initial machine-readable schema.

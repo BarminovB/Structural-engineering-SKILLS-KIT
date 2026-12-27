@@ -14,8 +14,8 @@ engineering software; it is not a design tool.
 
 ## 2. Users and use
 
-A structural engineer or an AI coding agent uses the package to check one
-cross-section for a given set of design actions and to obtain a calculation
+Structural engineering workflows and AI coding agents use the package to check
+one cross-section for a given set of design actions and to obtain a calculation
 report. The same check is available through a desktop interface, which
 shows the results, a drawing of the section and a utilisation diagram. The report states the section properties, the classification, each
 resistance, each utilisation and the governing check.
@@ -143,7 +143,7 @@ module. No module imports a candidate third-party package.
 | Risk | Mitigation |
 |---|---|
 | Transcribed Table 5.2 values or clause formulas are wrong | Secondary sources recorded; independent published comparisons; engineering review required before approval (AC-8). |
-| Route for combined bending and compression differs from the reviewer's practice | Route stated in the methodology and reported in the notes of every affected result. |
+| Route for combined bending and compression differs from alternative national or FEM formulations | Route stated in the methodology and reported in the notes of every affected result. |
 | Section property model disagrees with the product standard for unusual sections | Limited to rolled I and H sections; checked against numerical integration and published tables. |
 | Scope creep towards member design | Out-of-scope input is rejected; new scope requires a new decision. |
 | The interface shows a stale or wrong result | One view model per calculation; the view clears results on every error; equivalence tests against the command line. |

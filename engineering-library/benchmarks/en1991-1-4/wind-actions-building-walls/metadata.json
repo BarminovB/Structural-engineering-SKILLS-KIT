@@ -2,7 +2,7 @@
   "benchmark_id": "SESK-EC1-WIND-WALLS-001",
   "title": "Wind peak velocity pressure profiles and rectangular building wall pressures to EN 1991-1-4:2005+A1:2010",
   "discipline": "wind_actions",
-  "status": "draft_engineering_verification_pending",
+  "status": "draft_wind_pressure_verification_pending",
   "status_date": "2026-12-27",
   "scope": "Peak velocity pressure qp(z) across terrain categories 0 to IV (Table 4.1, 0 < z <= 200 m) and vertical wall wind pressures (Zones A, B, C, D, E, Table 7.1, area interpolation Fig. 7.2, ze strips Fig. 7.4, internal pressure 7.2.9) for rectangular buildings with h/d <= 5 and cs*cd = 1.0, CEN recommended values.",
   "standard": "EN 1991-1-4:2005+A1:2010",

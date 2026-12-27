@@ -7,9 +7,9 @@ description: Use when building or reviewing the calculation report and user-faci
 
 ## 1. Purpose and scope
 
-Present an engineering calculation so that a reviewing engineer can check the
-inputs, intermediate properties, governing clauses, resistances, utilisations,
-route decisions, limitations and verification status without reading the Python
+Present an engineering calculation so that inputs, intermediate properties,
+governing clauses, resistances, utilisations, route decisions, limitations and
+verification status can be audited independently without reading the Python
 source code — and without mistaking an unverified draft for an approved design
 tool.
 

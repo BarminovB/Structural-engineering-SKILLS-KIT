@@ -383,8 +383,9 @@ verification/            independent reference, metadata.json, methodology.md, r
   stated tolerances.
 - Out-of-scope cases (Class 4, `Mz,Ed != 0`, `TEd != 0`, tension, unsupported
   grades, `psi` outside `[-1, 1]`) raise `ValueError`.
-- Engineering verification against the licensed `EN 1993-1-1:2005` text is
-  recorded by an engineer before the status leaves `Draft`.
+- Engineering verification against the licensed `EN 1993-1-1:2005` text and
+  independent 3D eigenvalue / nonlinear FEM buckling benchmarks is recorded
+  before the status leaves `Draft`.
 
 ## 12. References and versioning
 

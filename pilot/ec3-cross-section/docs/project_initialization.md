@@ -12,8 +12,8 @@ It is the first pilot application built to test the Skills Kit method.
 
 ## Users
 
-A structural engineer, or an AI coding agent working for one, who needs a
-traceable cross-section check with its evidence.
+Structural engineering workflows and AI coding agents requiring a traceable
+cross-section check with its verification evidence.
 
 ## Scope
 
@@ -44,7 +44,7 @@ Annex, gamma_M0 = 1.0, eta = 1.2.
 
 | # | Question | Owner | Status |
 |---|---|---|---|
-| 1 | Are the transcribed Table 5.2 limits and clause formulas correct against the licensed standard? | Engineer | Open |
-| 2 | Is the chosen route for the web under combined bending and compression acceptable for the intended use? | Engineer | Open |
+| 1 | Are the transcribed Table 5.2 limits and clause formulas correct against the licensed standard? | Normative verification | Open |
+| 2 | Is the chosen route for the web under combined bending and compression confirmed against independent FEM / stress-integration benchmarks? | Analytical / FEM verification | Open |
 | 3 | May the comparison values from the listed secondary sources remain in the tests at release? | Project owner | Open |
 | 4 | Should the supported grades be extended to S460 (eta changes)? | Project owner | Deferred |

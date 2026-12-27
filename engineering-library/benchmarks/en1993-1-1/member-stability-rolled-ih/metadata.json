@@ -2,7 +2,7 @@
   "benchmark_id": "SESK-EC3-MEMBER-STABILITY-001",
   "title": "Member buckling and beam-column stability of rolled I/H sections to EN 1993-1-1:2005",
   "discipline": "steel_structures",
-  "status": "draft_engineering_verification_pending",
+  "status": "draft_member_stability_verification_pending",
   "status_date": "2026-12-27",
   "scope": "Flexural and torsional buckling (6.3.1), lateral-torsional buckling (6.3.2.2 and 6.3.2.3), and combined axial compression and major-axis bending (6.3.3 with Annex B / Method 2) for uniform doubly symmetric rolled I/H sections (Classes 1, 2 and 3, S235/S275/S355), CEN recommended values.",
   "standard": "EN 1993-1-1:2005",

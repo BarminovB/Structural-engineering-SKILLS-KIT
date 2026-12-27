@@ -1,7 +1,7 @@
 # Verification report: EN 1991-1-4 wind velocity pressure and building walls
 
 **Benchmark:** SESK-EC1-WIND-WALLS-001  
-**Status:** Draft - Engineering Verification Pending  
+**Status:** Draft - Wind Pressure Verification Pending  
 **Status date:** 2026-12-27
 
 ## 1. What was verified
@@ -44,6 +44,8 @@ test run is software regression evidence, not engineering verification.
 
 ## 5. Engineering decision
 
-No approval is granted. Equations and Table 4.1 / Table 7.1 parameters await
-human engineering confirmation against the licensed `EN 1991-1-4:2005+A1:2010`
-standard. Status remains **Draft - Engineering Verification Pending**.
+No approval is granted. Equations and Table 4.1 / Table 7.1 parameters were
+corroborated against secondary worked examples and await direct clause
+confirmation against the licensed `EN 1991-1-4:2005+A1:2010` standard and
+aerodynamic / CFD or wind-tunnel envelope benchmarks beyond `cs*cd = 1.0`.
+Status remains **Draft - Wind Pressure Verification Pending**.

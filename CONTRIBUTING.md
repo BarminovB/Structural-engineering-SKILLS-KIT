@@ -27,7 +27,7 @@ The default is local-first. Do not send confidential project files, drawings, ca
 
 ## AI-assisted contributions
 
-AI may draft code, tests, documentation, or extracted knowledge. The contributor remains responsible for source verification, tests, review, and engineering sign-off. AI-generated content must not self-assign Verified or Approved status.
+AI may draft code, tests, documentation, or extracted knowledge. The contributor remains responsible for source verification, independent analytical or FEM benchmarks, tests, and verification evidence records. AI-generated content must not self-assign Verified or Approved status.
 
 ## Pull requests
 

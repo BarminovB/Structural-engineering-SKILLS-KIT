@@ -1,7 +1,7 @@
 # Verification report: EN 1992-1-1 reinforced concrete rectangular section checks
 
 **Benchmark:** SESK-EC2-RC-RECT-001  
-**Status:** Draft - Engineering Verification Pending  
+**Status:** Draft - Reinforced Concrete Section Verification Pending  
 **Status date:** 2026-12-27
 
 ## 1. What was verified
@@ -67,5 +67,8 @@ test run is software regression evidence, not engineering verification.
 ## 5. Engineering decision
 
 No approval is granted. Equations and parameters were corroborated from
-secondary sources and await human engineering confirmation against the licensed
-`EN 1992-1-1:2004` standard. Status remains **Draft - Engineering Verification Pending**.
+secondary worked examples and SOFiSTiK benchmarks (`DCE-EN2`, `DCE-EN6`), and
+await direct clause confirmation against the licensed `EN 1992-1-1:2004`
+standard and independent nonlinear fibre / FEM analysis cross-checks across the
+full `M-N` and cracked SLS domain. Status remains
+**Draft - Reinforced Concrete Section Verification Pending**.

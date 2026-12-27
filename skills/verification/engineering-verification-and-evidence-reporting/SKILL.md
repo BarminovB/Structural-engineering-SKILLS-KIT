@@ -15,8 +15,9 @@ before any design reliance.
 An AI coding agent, a green `pytest` run, a passing GitHub Actions workflow or
 agreement between two language models **cannot** grant engineering verification
 or approval. This skill governs how evidence, deviations, discrepancies, route
-decisions, unconfirmed secondary transcriptions and human engineering reviews
-are documented in `verification/verification_report.md` and synchronised with
+decisions, unconfirmed secondary transcriptions and independent analytical or
+FEM verification benchmarks are documented in
+`verification/verification_report.md` and synchronised with
 `verification/metadata.json`, `report.py`, the UI banner and `README.md`.
 
 ## 2. When to use and when not to use
@@ -28,14 +29,17 @@ Use when:
 - updating the evidence record after adding features (such as a user interface
   or generated reference data), running CI, discovering a discrepancy or
   changing a calculation module;
-- preparing a package for human engineering review so the reviewer has every
-  comparison table, route choice and open risk in one place;
-- recording the outcome of a completed review by a qualified engineer.
+- compiling comparison tables against analytical derivations, numerical
+  integration, FEM analysis benchmarks or published worked examples together
+  with all route choices and open verification risks;
+- recording completed verification against the licensed normative standard and
+  defined acceptance criteria.
 
 Do not use:
 
-- to promote a calculation to `Verified` or `Approved` without a named human
-  engineer's recorded review against the licensed standard;
+- to promote a calculation to `Verified` or `Approved` without documented
+  clause-by-clause confirmation against the licensed standard and independent
+  analytical, numerical or FEM benchmark evidence;
 - to summarise marketing highlights while omitting discrepancies, secondary-source
   caveats or unverified branches.
 
@@ -48,8 +52,9 @@ Do not use:
   versions, commit hash, CI workflow run ID and timestamp, pass/skip counts).
 - Numerical comparison results against independent calculations and published
   sources, plus all observed discrepancies or rounding differences.
-- Human engineering review record, if and only if an engineer has actually
-  performed and signed off the review.
+- Normative clause confirmation and independent analytical, numerical or FEM
+  benchmark records, if and only if those criteria have actually been completed
+  and documented.
 
 ## 4. Applicable standards and sources
 
@@ -59,11 +64,11 @@ D-011, D-014 and D-016:
 
 | Status label | When it may be assigned |
 |---|---|
-| `Draft - Engineering Verification Pending` | Calculation, tests and benchmarks exist, or standard values were transcribed from secondary sources / route choices await engineer sign-off. Default state for all AI-authored work. |
-| `Evidence Checked - Engineering Verification Pending` | Sources, rights statuses, independent reference scripts and internal consistency have been audited; licensed-standard confirmation or engineer sign-off is still open. |
-| `CI Passed - Engineering Verification Pending` | Automated reference and package suites pass in CI on the recorded commit; engineering verification by an engineer is still pending. |
-| `Verified for Specific Scope` | A qualified engineer has confirmed every transcribed standard value, formula, route decision and benchmark comparison against the licensed standard for the stated version and scope, and recorded that review. |
-| `Approved for Specific Scope` | Explicitly authorised by the responsible engineer/owner for a stated design use, exact version, standard edition and National Annex basis. |
+| `Draft - <Scope> Verification Pending` (or `Draft - Engineering Verification Pending`) | Calculation, tests and benchmarks exist, or standard values were transcribed from secondary sources / route choices await confirmation against the licensed standard or independent analytical / FEM benchmarks. Default state for all AI-authored work. |
+| `Evidence Checked - <Scope> Verification Pending` | Sources, rights statuses, independent reference scripts and internal consistency have been audited; licensed-standard confirmation or independent analytical / FEM verification is still open. |
+| `CI Passed - <Scope> Verification Pending` | Automated reference and package suites pass in CI on the recorded commit; scope-specific verification (for example `Wind Pressure Verification Pending`, `Cross-Section Classification Verification Pending`, `FEM Analysis Verification Pending`) is still pending. |
+| `Verified for Specific Scope` | Every transcribed standard value, formula, route decision and independent analytical, numerical or FEM benchmark comparison has been confirmed against the licensed standard and acceptance criteria for the stated version and scope, with dated evidence recorded. |
+| `Approved for Specific Scope` | Explicitly authorised for a stated design use, exact version, standard edition, National Annex basis and documented scope exclusions. |
 
 An AI agent **never** assigns `Verified for Specific Scope` or
 `Approved for Specific Scope` on its own initiative.
@@ -92,8 +97,8 @@ An AI agent **never** assigns `Verified for Specific Scope` or
    - published / independent reference value;
    - package computed value;
    - signed relative (or absolute) deviation.
-   Note any differences in how external software defines combined utilisation
-   ratios so reviewers are not misled.
+   Note any differences in how external software or FEM benchmarks define
+   combined utilisation ratios so comparisons remain unambiguous.
 5. **List every discrepancy and technical observation candidly (Section 4).**
    Do not hide small anomalies. Document:
    - differences between nominal-dimension properties and rounded catalogue
@@ -107,8 +112,9 @@ An AI agent **never** assigns `Verified for Specific Scope` or
    - State clearly whether approval is granted (`No approval is granted.` while
      pending).
    - Bullet every open prerequisite before the status can advance (for example
-     confirmation of secondary-source transcriptions against the licensed
-     standard, acceptance of documented route choices, human engineer review).
+     clause confirmation of secondary-source transcriptions against the licensed
+     standard, validation of documented route choices, or independent nonlinear
+     fibre / FEM analysis benchmarks).
    - Map each acceptance criterion (`AC-1 ... AC-n`) of the Design
      Specification to `met` or `open`.
 7. **Record limitations, external reference files and non-calculation extensions
@@ -188,8 +194,9 @@ The verification evidence report is accepted when:
 - an automated test confirms that `VERIFICATION_STATUS` in code matches
   `status` in `verification/metadata.json`, and no tracked file contains local
   workstation paths;
-- status is `Draft` or `... - Engineering Verification Pending` unless a human
-  engineer's dated review against the licensed standard is recorded.
+- status is `Draft` or `... - <Scope> Verification Pending` unless dated
+  confirmation against the licensed standard and the defined independent
+  analytical, numerical or FEM verification benchmarks is recorded.
 
 ## 9. References and versioning
 
@@ -200,6 +207,6 @@ The verification evidence report is accepted when:
 - Companion skills: `independent-calculation-and-benchmark`,
   `benchmark-design-and-management`, `unit-regression-and-boundary-testing`,
   `calculation-reporting-and-documentation`.
-- Skill version: 1.0.0, 2026-12-27. Change the version when status definitions,
-  report sections or sign-off rules change, and record the change in the
+- Skill version: 1.0.1, 2026-12-27. Change the version when status definitions,
+  report sections or verification criteria change, and record the change in the
   project work log.

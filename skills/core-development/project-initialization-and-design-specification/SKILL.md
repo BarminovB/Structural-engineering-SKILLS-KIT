@@ -71,9 +71,9 @@ requirement.
    which published evidence, and with which tolerances.
 9. **Risks.** List the ways the result could be wrong and the mitigation for
    each.
-10. **Review.** The engineer who will rely on the result reads the
-    specification, answers the open questions and records acceptance. Until
-    then the status is Draft.
+10. **Verification readiness.** Open questions on normative scope, route
+    decisions and acceptance tolerances are resolved and recorded against the
+    design basis. Until then the status is Draft.
 11. **Change control.** When scope changes, update the specification in place
     and append a dated change note. Do not create a second version file. Any
     change to the design basis resets the verification status.
@@ -116,7 +116,7 @@ The specification is accepted when:
 - every route decision names its source or states that the standard does not
   prescribe one;
 - every open question is answered or explicitly deferred;
-- the engineer who will rely on the result has recorded acceptance.
+- acceptance against the design basis and verification criteria is recorded.
 
 The skill itself is validated by whether an application built from the
 accepted specification passes its verification package without a change of
