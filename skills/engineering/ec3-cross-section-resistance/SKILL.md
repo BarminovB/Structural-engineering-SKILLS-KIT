@@ -29,8 +29,9 @@ recommended values without first extending the basis and re-verifying.
 
 ## 3. Required inputs
 
-- Nominal dimensions h, b, tw, tf, r in mm, or the profile name with a
-  recorded source for its dimensions.
+- Nominal dimensions h, b, tw, tf, r in mm. Take them from
+  `references/rolled_sections.json` when the profile is listed there;
+  otherwise use the profile name with a recorded source for its dimensions.
 - Yield strength fy in MPa (S235, S275 or S355).
 - Design actions: NEd (compression positive), My,Ed (sagging positive),
   Vz,Ed, in kN and kNm.
@@ -52,8 +53,8 @@ recommended values without first extending the basis and re-verifying.
 1. **Fix units and sign conventions.** mm, mm2, mm3 and MPa at the boundary;
    kN and kNm in the result. Compression and sagging positive.
 2. **Build the geometry model.** Two flange rectangles, one web rectangle,
-   four root fillets. State the expressions for A, Iy, Iz, Wel,y, Wpl,y,
-   Wel,z, Wpl,z, Av,z and Aw, and check them against an independent method.
+   four root fillets. Implement the expressions of section 6.2, then compute
+   every section of `references/rolled_sections.json` and compare.
 3. **Classify.** Compute epsilon, c_web/tw and c_flange/tf. Select the
    Table 5.2 column for the stress state present: pure bending, pure
    compression, or bending with compression. Record alpha and psi where they
@@ -76,13 +77,59 @@ recommended values without first extending the basis and re-verifying.
 
 ## 6. Equations, units and assumptions
 
-Classification limits, as printed with Table 5.2 (epsilon = sqrt(235/fy)):
+Units: mm, mm2, mm3 and MPa at the boundary; kN and kNm in the result.
+Compression and sagging positive. gamma_M0 = 1.0; eta = 1.2.
+
+The same expressions are stored as data in `references/table_5_2_limits.json`,
+and computed section properties are stored in
+`references/rolled_sections.json`.
+
+### 6.1 Geometry
+
+| Quantity | Expression | Meaning |
+|---|---|---|
+| hw | h - 2 tf | depth of the web between the flanges |
+| c_web | h - 2 tf - 2 r | clear width of the web between the root fillets |
+| c_flange | (b - tw - 2 r) / 2 | clear outstand of one flange beyond the root fillet |
+
+### 6.2 Section properties
+
+The section is two flange rectangles, one web rectangle and four root
+fillets. One fillet is a square of side r less a quarter disc of radius r.
+
+| Quantity | Expression |
+|---|---|
+| a_f | (1 - pi / 4) r^2 - area of one fillet |
+| k | 0.22337 r - distance of the fillet centroid from the web/flange junction |
+| i_f | 0.0075451 r^4 - second moment of one fillet about its own centroid |
+| y_f | hw / 2 - k - fillet centroid, measured from the section centroid |
+| z_f | tw / 2 + k - fillet centroid, measured from the web centreline |
+| A | 2 b tf + hw tw + 4 a_f |
+| Iy | (b h^3 - (b - tw) hw^3) / 12 + 4 (a_f y_f^2 + i_f) |
+| Iz | (2 tf b^3 + hw tw^3) / 12 + 4 (a_f z_f^2 + i_f) |
+| Wel,y | 2 Iy / h |
+| Wel,z | 2 Iz / b |
+| Wpl,y | (b h^2 - (b - tw) hw^2) / 4 + 4 a_f y_f |
+| Wpl,z | (2 tf b^2 + hw tw^2) / 4 + 4 a_f z_f |
+| Av,z | max(A - 2 b tf + (tw + 2 r) tf, eta hw tw) |
+| Aw | hw tw |
+
+Keep i_f: without it Wpl,z and Iz are about 0.03 percent too low for IPE300,
+which fails the 1e-4 check of section 8.
+
+### 6.3 Classification (Table 5.2)
+
+epsilon = sqrt(235 / fy). The class of a part is the lowest class number whose
+limit c/t does not exceed. A c/t above the Class 3 limit is Class 4. The
+section class is the highest class of its parts.
+
+Limits, as printed with Table 5.2:
 
 | Part and state | Class 1 | Class 2 | Class 3 |
 |---|---|---|---|
-| Web, pure bending | 72 epsilon | 83 epsilon | 124 epsilon |
-| Web, pure compression | 33 epsilon | 38 epsilon | 42 epsilon |
-| Flange outstand, compression | 9 epsilon | 10 epsilon | 14 epsilon |
+| Web, pure bending (NEd = 0) | 72 epsilon | 83 epsilon | 124 epsilon |
+| Web, pure compression (My,Ed = 0, NEd > 0) | 33 epsilon | 38 epsilon | 42 epsilon |
+| Flange outstand, compression (always) | 9 epsilon | 10 epsilon | 14 epsilon |
 | Web, bending and compression, alpha >= 0.5 | 36 epsilon / alpha | 41.5 epsilon / alpha | see below |
 | Web, bending and compression, alpha < 0.5 | 396 epsilon / (13 alpha - 1) | 456 epsilon / (13 alpha - 1) | see below |
 
@@ -90,8 +137,9 @@ Classification limits, as printed with Table 5.2 (epsilon = sqrt(235/fy)):
 - psi = 2 NEd / (A fy) - 1
 - Class 3 limit: 42 epsilon / (0.67 + 0.33 psi) for psi > -1;
   62 epsilon (1 - psi) sqrt(-psi) for psi <= -1.
+- The combined formulas apply for 1/13 < alpha < 1.
 
-Resistances (gamma_M0 = 1.0):
+### 6.4 Resistances (gamma_M0 = 1.0)
 
 | Quantity | Expression | Clause |
 |---|---|---|
@@ -104,10 +152,11 @@ Resistances (gamma_M0 = 1.0):
 | MN,y,Rd | M_res (1 - n) / (1 - 0.5 a), limited to M_res | 6.2.9.1(5) |
 
 - n = NEd / N_res; a = min((A - 2 b tf) / A, 0.5).
-- M_res and N_res are the values before the axial force is considered.
+- M_res and N_res are the values before the axial force is considered:
+  Mc,y,Rd and Npl,Rd, or My,V,Rd and NV,Rd when rho is not zero.
 - The reduction for axial force is not applied where NEd <= 0.25 N_res and
   NEd <= 0.5 Aw (1 - rho) fy / gamma_M0.
-- Av,z = max(A - 2 b tf + (tw + 2 r) tf, eta hw tw).
+- For Class 3: check NEd / A + My,Ed / Wel,y against fy / gamma_M0.
 
 ## 7. Route decisions to state
 
@@ -124,7 +173,72 @@ Resistances (gamma_M0 = 1.0):
 Record each route decision in the methodology and repeat the applicable ones
 in the notes of every affected result.
 
-## 8. Expected output structure
+## 8. Reference data and worked example
+
+The folder `references/` next to this file holds three data files and
+`references/README.md`. Use them instead of recalling values.
+
+- `rolled_sections.json`: nominal dimensions and section properties of 18
+  IPE sections and HEM 500, with the S235 classes for pure bending and pure
+  compression. The properties were computed with the expressions of section
+  6.2; they are not copied from a catalogue.
+- `table_5_2_limits.json`: the limits of section 6.3 as expressions, with
+  the geometry formulas and the route decisions.
+- `worked_examples.json`: published values with their sources, for checking
+  an implementation.
+
+How to use them:
+
+1. Take the dimensions of a profile from `rolled_sections.json`.
+2. After writing the property functions, compute every section and compare:
+   relative difference 1e-4 or less.
+3. After writing the classification, evaluate the expressions of
+   `table_5_2_limits.json`, compare your limits, then compare your classes
+   with `class_S235`.
+4. After writing the resistances, reproduce every value of
+   `worked_examples.json` within the tolerance stated for it.
+
+Worked example: HEM 500, S235, NEd = 5000 kN, My,Ed = 450 kNm, Vz,Ed = 1400
+kN. Steps: 1 properties; 2 classification; 3 resistances; 4 shear; 5 axial
+force; 6 utilisations; 7 route decisions.
+
+| Step | Quantity | Value |
+|---|---|---:|
+| 1 | A | 34429.8 mm2 |
+| 1 | Av,z | 12949.8 mm2 |
+| 1 | Wpl,y | 7094273 mm3 |
+| 1 | Aw | 9324 mm2 |
+| 2 | c_web / tw | 18.57 |
+| 2 | c_flange / tf | 2.89 |
+| 2 | epsilon | 1.0000 |
+| 2 | Web class | 1 |
+| 2 | Flange class | 1 |
+| 2 | Section class | 1 |
+| 3 | Npl,Rd | 8091.0 kN |
+| 3 | Mc,y,Rd | 1667.2 kNm |
+| 3 | Vpl,z,Rd | 1757.0 kN |
+| 4 | rho | 0.352 |
+| 4 | My,V,Rd | 1581.4 kNm |
+| 4 | NV,Rd | 7018.6 kN |
+| 5 | MN,y,Rd | 531.7 kNm |
+| 6 | NEd / NV,Rd | 0.712 |
+| 6 | Vz,Ed / Vpl,z,Rd | 0.797 |
+| 6 | My,Ed / MN,y,Rd | 0.846 |
+| 7 | fy c_web tw | 1924.65 kN |
+| 7 | Axial threshold | 709.5 kN |
+| 7 | n | 0.712 |
+| 7 | a | 0.289 |
+
+Route decisions that applied:
+
+- NEd = 5000 kN is greater than fy c_web tw = 1924.65 kN: route decision 1,
+  the web is classified with the pure-compression limits.
+- Vz,Ed / Vpl,z,Rd = 0.797 is greater than 0.5: rho applies.
+- NEd exceeds the axial threshold: the moment resistance is reduced for
+  axial force.
+- The result is PASS, governing check My,Ed / MN,y,Rd = 0.846.
+
+## 9. Expected output structure
 
 ```text
 src/<package>/
@@ -141,10 +255,14 @@ The calculation report contains: result; input; section properties;
 classification with limits; resistances with clauses; utilisations; notes;
 limitations.
 
-## 9. Failure modes and unsupported conditions
+## 10. Failure modes and unsupported conditions
 
 - Class 1 or 2 assumed for a section that is Class 3 or 4.
 - c_web or c_flange measured from the wrong points (root fillets).
+- The fillet's own inertia i_f omitted, or the fillets omitted altogether
+  (A about 3.6 percent too low for IPE300).
+- Dimensions or expected values typed from memory instead of taken from
+  the reference data.
 - eta omitted in the shear area, or eta applied to the wrong limit state.
 - rho applied when VEd is at or below 0.5 Vpl,Rd, or to the wrong area.
 - Shear reduction and axial reduction applied in the wrong order, or the
@@ -153,10 +271,11 @@ limitations.
 - A National Annex or a partial factor applied silently.
 - A result reported without the limitations.
 
-## 10. Tests, benchmarks and acceptance criteria
+## 11. Tests, benchmarks and acceptance criteria
 
 - Section properties agree with an independent method and with a published
-  profile table.
+  profile table, and every section of `references/rolled_sections.json` is
+  reproduced within 1e-4.
 - Classification reproduces published classes, including a case with axial
   force and bending.
 - Every class limit is tested at, just below and just above the boundary.
@@ -164,13 +283,16 @@ limitations.
 - One complete published benchmark for bending with shear and axial force is
   reproduced within 0.2 %.
 - Every out-of-scope case is rejected.
+- The worked example of section 8 is reproduced by the implementation.
 - Engineering verification of the transcribed Table 5.2 values and the route
   decisions is recorded before the status leaves Draft.
 
-## 11. References and versioning
+## 12. References and versioning
 
 - EN 1993-1-1:2005; SCI P362 (reproduction of Table 5.2 and clauses 6.2.8 to
   6.2.10); SCI Advisory Desk AD 407.
 - A worked reference implementation with its verification package is the
-  SESK pilot `pilot/ec3-cross-section`.
-- Skill version: 1.0.0, 2026-12-27.
+  SESK pilot `pilot/ec3-cross-section`. Its
+  `verification/build_references.py` generates the files in `references/`.
+- Skill version: 1.1.0, 2026-12-27. Added the section property expressions
+  (6.2) and the reference data with a worked example (section 8).

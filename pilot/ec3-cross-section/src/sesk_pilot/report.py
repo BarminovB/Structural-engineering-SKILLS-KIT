@@ -4,6 +4,12 @@ from __future__ import annotations
 
 from .check import CheckResult
 
+#: Verification status stated in the report and shown permanently in the
+#: interface. A test keeps this text equal to the status recorded in
+#: ``verification/metadata.json``.
+VERIFICATION_STATUS = "Draft - Engineering Verification Pending"
+STATUS_NOTICE = "Not approved for design use."
+
 LIMITATIONS = (
     "Cross-section resistance only. Member buckling, lateral-torsional "
     "buckling, shear buckling and web crippling are not checked.",
@@ -34,6 +40,8 @@ def render_report(result: CheckResult) -> str:
         f"{max(result.utilisation_N, result.utilisation_V, result.utilisation_M):.3f})")
     add("")
     add("Basis: EN 1993-1-1:2005, recommended values, cross-section check.")
+    add("")
+    add(f"Status: **{VERIFICATION_STATUS}**. {STATUS_NOTICE}")
     add("")
 
     add("## 1. Input")

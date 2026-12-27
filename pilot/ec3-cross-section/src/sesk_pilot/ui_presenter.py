@@ -18,13 +18,11 @@ from pathlib import Path
 from typing import Mapping
 
 from .check import SUPPORTED_GRADES, CheckResult, DesignActions, check_section
-from .report import render_report
+from .report import STATUS_NOTICE, VERIFICATION_STATUS, render_report
 from .section import ISection
 
-#: Verification status shown permanently in the interface. A test keeps this
-#: text equal to the status recorded in ``verification/metadata.json``.
-VERIFICATION_STATUS = "Draft - Engineering Verification Pending"
-STATUS_NOTICE = "Not approved for design use."
+# VERIFICATION_STATUS and STATUS_NOTICE are defined once, in the report
+# module, so that the banner and the calculation report cannot differ.
 
 #: Position of the limit line in the utilisation diagram (display only).
 UTILISATION_LIMIT = 1.0

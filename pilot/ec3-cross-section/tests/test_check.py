@@ -79,6 +79,18 @@ def test_report_contains_result_and_limitations():
     assert "not approved for design use" in report
 
 
+def test_report_states_the_verification_status():
+    from sesk_pilot import ui_presenter
+
+    result = check_section(IPE300, S235, DesignActions(M_y_Ed_kNm=100.0))
+    report = render_report(result)
+    status_line = next(line for line in report.splitlines() if line.startswith("Status:"))
+    assert ui_presenter.VERIFICATION_STATUS in status_line
+    assert "Not approved for design use." in status_line
+    # The status comes before the first section, so it is seen first.
+    assert report.index("Status:") < report.index("## 1. Input")
+
+
 def _write_input(tmp_path, name, fy, actions):
     path = tmp_path / f"{name}.json"
     path.write_text(

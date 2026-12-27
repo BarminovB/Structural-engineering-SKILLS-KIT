@@ -21,6 +21,7 @@
     "design_specification": "docs/design_specification.md",
     "methodology": "verification/methodology.md",
     "independent_reference": "verification/reference_geometry.py",
+    "reference_generator": "verification/build_references.py",
     "tests": "tests/",
     "verification_report": "verification/verification_report.md",
     "interface_presenter": "src/sesk_pilot/ui_presenter.py",
@@ -82,6 +83,19 @@
       "use": "Published section properties used as comparison values for IPE300, IPE450 and IPE500.",
       "rights_status": "unresolved_link_and_cite",
       "rights_note": "Site carries a copyright notice and no reuse licence. Only a small set of factual values is used, with attribution; no text, table layout or figure is reproduced."
+    },
+    {
+      "id": "eurocodeapplied_verification_document",
+      "type": "software_verification_document",
+      "title": "Quality Assurance & Verification for structural design calculations in website eurocodeapplied.com",
+      "authors": "C.K.",
+      "publisher": "eurocodeapplied.com",
+      "date": "2026-11-10",
+      "url": "https://eurocodeapplied.com/verification",
+      "access_date": "2026-12-27",
+      "use": "Worked Examples 6.2, 6.3, 6.5 and 6.6 of the Designers' Guide to EN 1993-1-1 as reported on pages 39 to 41: published values of Npl,Rd, Mc,y,Rd and Vpl,Rd used as comparison values.",
+      "rights_status": "unresolved_link_and_cite",
+      "rights_note": "The document reports results published in a third-party book. It is cited and linked, not reproduced; only the published numbers are used as comparison targets."
     },
     {
       "id": "steel_alliance_msb_part8",

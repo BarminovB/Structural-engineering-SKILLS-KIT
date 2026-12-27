@@ -1,0 +1,77 @@
+{
+  "title": "EN 1993-1-1:2005, Table 5.2 - maximum width-to-thickness ratios",
+  "status": "Transcribed from secondary sources; pending confirmation against the licensed standard. Not for design use.",
+  "generator": "pilot/ec3-cross-section/verification/build_references.py",
+  "date": "2026-12-27",
+  "transcription_sources": [
+    "sci_p362"
+  ],
+  "epsilon": {
+    "expression": "sqrt(235 / fy)",
+    "fy_unit": "MPa"
+  },
+  "rule": "The class is the lowest class number whose limit is not exceeded by c/t. A c/t above the Class 3 limit is Class 4. The section class is the highest class of its parts.",
+  "geometry": {
+    "hw": "h - 2 * tf",
+    "c_web": "h - 2 * tf - 2 * r",
+    "c_flange": "(b - tw - 2 * r) / 2"
+  },
+  "parts": {
+    "web_pure_bending": {
+      "applies_when": "NEd = 0",
+      "c_over_t": "c_web / tw",
+      "limits": {
+        "1": "72 * epsilon",
+        "2": "83 * epsilon",
+        "3": "124 * epsilon"
+      }
+    },
+    "web_pure_compression": {
+      "applies_when": "My,Ed = 0 and NEd > 0",
+      "c_over_t": "c_web / tw",
+      "limits": {
+        "1": "33 * epsilon",
+        "2": "38 * epsilon",
+        "3": "42 * epsilon"
+      }
+    },
+    "flange_compression": {
+      "applies_when": "always for major-axis bending and axial compression",
+      "c_over_t": "c_flange / tf",
+      "limits": {
+        "1": "9 * epsilon",
+        "2": "10 * epsilon",
+        "3": "14 * epsilon"
+      }
+    },
+    "web_bending_and_compression": {
+      "applies_when": "NEd > 0 and My,Ed > 0, and alpha < 1",
+      "c_over_t": "c_web / tw",
+      "parameters": {
+        "alpha": "(1 + NEd / (fy * c_web * tw)) / 2",
+        "psi": "2 * NEd / (A * fy) - 1"
+      },
+      "limits": {
+        "alpha >= 0.5": {
+          "1": "36 * epsilon / alpha",
+          "2": "41.5 * epsilon / alpha"
+        },
+        "alpha < 0.5": {
+          "1": "396 * epsilon / (13 * alpha - 1)",
+          "2": "456 * epsilon / (13 * alpha - 1)"
+        }
+      },
+      "limit_3": {
+        "psi > -1": "42 * epsilon / (0.67 + 0.33 * psi)",
+        "psi <= -1": "62 * epsilon * (1 - psi) * sqrt(-psi)"
+      },
+      "valid_range": "1/13 < alpha < 1. For alpha >= 1 see route decision 1; for alpha <= 1/13 the Table 5.2 formulas do not apply."
+    }
+  },
+  "route_decisions": [
+    "Web with NEd >= fy * c_web * tw: treat the web as fully compressed and use the pure-compression limits. The standard does not define this case.",
+    "alpha = 0.5: use the alpha >= 0.5 expressions, so that zero axial force gives exactly the pure-bending limits.",
+    "Bending with shear and axial force: the standard gives no explicit expression for the axial resistance reduced for shear. The form used is NV,Rd = Npl,Rd (1 - (Av,z / A) rho).",
+    "Class 3 with VEd above 0.5 Vpl,Rd: state whether the reduced strength is applied to the shear area only or to the whole section."
+  ]
+}

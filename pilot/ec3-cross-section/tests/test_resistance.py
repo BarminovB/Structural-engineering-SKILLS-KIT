@@ -1,9 +1,11 @@
 """Resistance formulas against published worked examples.
 
 The published values are quoted from the sources recorded in
-``verification/metadata.json``. Where a source states its own section
-property (for example a shear area), that value is passed to the formula so
-that the formula itself is checked, not the geometry model.
+``verification/metadata.json``: the Steel Alliance worked examples and the
+eurocodeapplied.com verification document, which reports Worked Examples 6.2,
+6.3, 6.5 and 6.6 of the Designers' Guide to EN 1993-1-1. Where a source states
+its own section property (for example a shear area), that value is passed to
+the formula so that the formula itself is checked, not the geometry model.
 """
 
 from math import isclose, sqrt

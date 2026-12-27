@@ -60,10 +60,20 @@ pilot/ec3-cross-section/
     metadata.json                   scope, sources, expected results, tolerances, limitations
     methodology.md                  formulas, assumptions and route decisions
     reference_geometry.py           independent reference by numerical integration
+    build_references.py             generates the reference data of the EC3 skill
     verification_report.md          evidence, discrepancies and status
   examples/                         example input files
 ```
 
 The package has no runtime dependencies; pytest is needed for the tests only.
 The view tests are skipped when Tkinter cannot start a window, for example
+
+## Reference data of the EC3 skill
+
+`verification/build_references.py` writes the data files of
+`skills/engineering/ec3-cross-section-resistance/references/`: section
+properties of 18 IPE sections and HEM 500, the Table 5.2 limits as
+expressions, and published comparison values with their sources. Do not edit
+those files by hand; regenerate them with
+`python pilot/ec3-cross-section/verification/build_references.py`.
 on a machine without a display.
