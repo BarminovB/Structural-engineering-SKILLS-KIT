@@ -1,0 +1,91 @@
+{
+  "benchmark_id": "SESK-EC2-RC-RECT-001",
+  "title": "Reinforced concrete rectangular section ULS flexure/axial/shear and SLS crack width to EN 1992-1-1:2004",
+  "discipline": "reinforced_concrete",
+  "status": "draft_engineering_verification_pending",
+  "status_date": "2026-12-27",
+  "scope": "Table 3.1 concrete properties (C12/15 to C90/105), ULS bending with axial compression M_Rd(N_Ed) (3.1.7(1), 6.1), ULS flexural reinforcement design (3.1.7(3)), ULS shear resistance VRd,c and vertical stirrups Asw/s / VRd,max (6.2.2, 6.2.3), minimum reinforcement (9.2), and SLS cracked stresses and crack width wk (7.2, 7.3.4) using CEN recommended values.",
+  "standard": "EN 1992-1-1:2004",
+  "standard_generation": "first_generation",
+  "national_annex_basis": "CEN recommended values (gamma_c = 1.5, gamma_s = 1.15, alpha_cc = 1.0 default with explicit alpha_cc override for 0.85 literature benchmarks, k3 = 3.4, k4 = 0.425)",
+  "units": {"length": "mm", "area": "mm2", "stress": "MPa", "force": "kN", "moment": "kNm"},
+  "files": {
+    "input": "input.json",
+    "methodology": "methodology.md",
+    "independent_reference": "reference_calculation.py",
+    "reference_generator": "build_skill_references.py",
+    "reference_tests": "test_reference.py",
+    "verification_report": "verification_report.md"
+  },
+  "expected_results": {
+    "ecp_ex6_1_c30_n2000": {"x_mm": 291.0, "M_Rd_kNm": 2519.0, "tolerance_relative": 5e-3},
+    "sofistik_dce_en6_cot_1_60": {"z_mm": 405.0, "Asw_over_s_mm2_per_mm": 1.218, "tolerance_relative": 2e-3},
+    "sls_crack_case2_c30": {"x_sls_mm": 481.0, "hc_ef_mm": 173.0, "sr_max_mm": 318.5, "wk_mm": 0.300, "tolerance_relative": 8e-3}
+  },
+  "sources": [
+    {
+      "id": "ecp_worked_examples_2008",
+      "type": "published_worked_examples",
+      "title": "Eurocode 2 Worked Examples (Worked Example 6.1, reported in eurocodeapplied.com verification manual pp. 26-27)",
+      "publisher": "European Concrete Platform ASBL",
+      "date": "2008-05",
+      "url": "https://eurocodeapplied.com/verification",
+      "access_date": "2026-12-27",
+      "use": "ULS M-N rectangular cross-section capacities for N_Ed = 600, 2000, 5000 and 10000 kN.",
+      "rights_status": "unresolved_link_and_cite",
+      "rights_note": "Cited and linked only; factual comparison values only."
+    },
+    {
+      "id": "sofistik_dce_en6_2023",
+      "type": "software_verification_example",
+      "title": "Verification Manual, DCE-EN6: Design of a Rectangular CS for Shear Force",
+      "publisher": "SOFiSTiK AG",
+      "date": "2023",
+      "url": "https://docs.sofistik.com/2023/en/verification/_static/verification/pdf/dce-en6.pdf",
+      "access_date": "2026-12-27",
+      "use": "EN 1992-1-1:2004 stirrup requirement Asw/s at cot(theta) = 1.60 (12.18 cm2/m) and 2.50 (7.80 cm2/m).",
+      "rights_status": "permission_required_for_reproduction",
+      "rights_note": "Cited and linked only; no text or figure reproduced."
+    },
+    {
+      "id": "sofistik_dce_en2_2023",
+      "type": "software_verification_example",
+      "title": "Verification Manual, DCE-EN2: Design of a Rectangular CS for Bending",
+      "publisher": "SOFiSTiK AG",
+      "date": "2023",
+      "url": "https://docs.sofistik.com/2023/en/verification/_static/verification/pdf/dce-en2.pdf",
+      "access_date": "2026-12-27",
+      "use": "Doubly reinforced rectangular beam flexural design comparison (C20/25, M_Ed = 135 kNm).",
+      "rights_status": "permission_required_for_reproduction",
+      "rights_note": "Cited and linked only; factual comparison values only."
+    },
+    {
+      "id": "eurocodeapplied_verification_2026",
+      "type": "software_verification_document",
+      "title": "Quality Assurance & Verification for structural design calculations in website eurocodeapplied.com",
+      "authors": "C.K.",
+      "publisher": "eurocodeapplied.com",
+      "date": "2026-11-10",
+      "url": "https://eurocodeapplied.com/verification",
+      "access_date": "2026-12-27",
+      "use": "Pages 18-28: Table 3.1 concrete properties and SLS direct crack-width calculation (§7.3.4).",
+      "rights_status": "unresolved_link_and_cite",
+      "rights_note": "Cited and linked only; factual comparison values only."
+    },
+    {
+      "id": "en_1992_1_1_2004",
+      "type": "normative_standard_reference",
+      "title": "EN 1992-1-1:2004, Eurocode 2: Design of concrete structures - Part 1-1: General rules and rules for buildings",
+      "clauses": ["2.4.2.4", "3.1", "3.2", "6.1", "6.2.2", "6.2.3", "7.2", "7.3.2", "7.3.4", "9.2.1.1", "9.2.2"],
+      "use": "Normative basis.",
+      "rights_status": "licensed_standard_not_accessed",
+      "rights_note": "Formulas and parameters were corroborated from secondary sources and await confirmation against the licensed standard."
+    }
+  ],
+  "limitations": [
+    "Rectangular non-prestressed normal-weight concrete cross-sections only (C12/15 to C90/105).",
+    "CEN recommended values only; no National Annex overrides.",
+    "Uniaxial bending with non-negative axial compression; slender column second-order effects, biaxial bending, torsion and punching shear are excluded.",
+    "Draft - Engineering Verification Pending; not approved for design use."
+  ]
+}

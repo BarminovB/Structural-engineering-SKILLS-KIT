@@ -1,0 +1,6 @@
+{
+  "section_mm": {"b": 500.0, "h": 1000.0, "d": 950.0, "d2": 50.0},
+  "materials": {"fck_MPa": 30.0, "fyk_MPa": 450.0, "alpha_cc": 0.85},
+  "reinforcement_mm2": {"As1": 5000.0, "As2": 5000.0},
+  "actions": {"N_Ed_kN": 2000.0}
+}

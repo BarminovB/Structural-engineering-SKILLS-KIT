@@ -1,0 +1,53 @@
+{
+  "title": "EN 1992-1-1:2004 CEN recommended design parameters",
+  "status": "Draft - Engineering Verification Pending. Not for design use.",
+  "generator": "engineering-library/benchmarks/en1992-1-1/rc-rectangular-section-uls-sls/build_skill_references.py",
+  "date": "2026-12-27",
+  "partial_factors": {
+    "gamma_c": 1.5,
+    "gamma_s": 1.15,
+    "alpha_cc": 1.0,
+    "alpha_ct": 1.0
+  },
+  "reinforcing_steel": {
+    "Es_MPa": 200000.0,
+    "supported_fyk_range_MPa": [
+      400.0,
+      600.0
+    ]
+  },
+  "uls_flexure": {
+    "xi_lim_fck_le_50": 0.45,
+    "xi_lim_fck_gt_50": 0.35
+  },
+  "uls_shear": {
+    "C_Rd_c": 0.12,
+    "k1_axial": 0.15,
+    "k_max": 2.0,
+    "rho_l_max": 0.02,
+    "sigma_cp_max_over_fcd": 0.2,
+    "cot_theta_range": [
+      1.0,
+      2.5
+    ],
+    "z_over_d": 0.9,
+    "alpha_cw": 1.0,
+    "nu_1_expression": "0.6 * (1 - fck / 250)"
+  },
+  "sls_crack_control_7_3_4": {
+    "k1_high_bond": 0.8,
+    "k2_flexure": 0.5,
+    "k3_CEN": 3.4,
+    "k4_CEN": 0.425,
+    "kt_long_term": 0.4,
+    "kt_short_term": 0.6,
+    "sigma_c_char_limit_over_fck": 0.6,
+    "sigma_s_char_limit_over_fyk": 0.8
+  },
+  "detailing_9_2": {
+    "As_min_factor": 0.26,
+    "As_min_floor_ratio": 0.0013,
+    "As_max_over_Ac": 0.04,
+    "rho_w_min_factor": 0.08
+  }
+}

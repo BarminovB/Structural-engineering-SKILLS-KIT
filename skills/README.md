@@ -76,10 +76,9 @@ A skill is ready for use when:
 ### B. Engineering Skills
 
 - [EC1 Wind Actions](engineering/ec1-wind-actions/SKILL.md) - reference data in `references/`
+- [EC2 Reinforced Concrete Beam and Section Design](engineering/ec2-reinforced-concrete-beam-and-section/SKILL.md) - reference data in `references/`
 - [EC3 Cross-Section Resistance](engineering/ec3-cross-section-resistance/SKILL.md) - reference data in `references/`
 - [EC3 Member Design and Stability](engineering/ec3-member-stability/SKILL.md) - reference data in `references/`
-
-Planned: Eurocode 2 reinforced concrete skill.
 
 ### C. Verification Skills
 
