@@ -18,10 +18,10 @@
 
 ## 2. Test execution
 
-Local run on 2026-12-27: 202 passed, Python 3.12.10, pytest 9.2.0, from the
+Local run on 2026-12-27: 203 passed, Python 3.12.10, pytest 9.2.0, from the
 repository root with `python -m pytest -q pilot/ec3-cross-section`. The run
-used no third-party engineering package. Of these, 105 test the application
-and 97 the reference data; 197 need no display and 5 are the smoke test of
+used no third-party engineering package. Of these, 106 test the application
+and 97 the reference data; 198 need no display and 5 are the smoke test of
 the desktop view (section 8).
 
 Continuous integration, workflow "Independent reference tests", run 52018593294

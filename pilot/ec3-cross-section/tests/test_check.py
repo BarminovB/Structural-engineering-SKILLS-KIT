@@ -134,3 +134,38 @@ def test_cli_rejects_invalid_input(tmp_path, capsys):
     assert main([str(path)]) == 2
     assert "error" in capsys.readouterr().err
     assert main([str(tmp_path / "missing.json")]) == 2
+
+
+def test_architecture_import_boundaries():
+    import ast
+    from pathlib import Path
+
+    pilot_root = Path(__file__).resolve().parents[1]
+    pkg = pilot_root / "src" / "sesk_pilot"
+
+    def imported_names(py_file: Path) -> set[str]:
+        tree = ast.parse(py_file.read_text(encoding="utf-8"))
+        names: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    names.add(alias.name.split(".")[0])
+            elif isinstance(node, ast.ImportFrom):
+                if node.module:
+                    names.add(node.module.split(".")[0])
+                for alias in node.names:
+                    names.add(alias.name)
+        return names
+
+    forbidden_in_core = {
+        "cli", "report", "ui_presenter", "ui_tk", "tkinter", "tests", "verification"
+    }
+    for core_module in ("section.py", "classification.py", "resistance.py", "check.py"):
+        assert not (imported_names(pkg / core_module) & forbidden_in_core), core_module
+
+    forbidden_in_view = {"section", "classification", "resistance", "check", "report"}
+    assert not (imported_names(pkg / "ui_tk.py") & forbidden_in_view)
+
+    ref_geo = pilot_root / "verification" / "reference_geometry.py"
+    assert "sesk_pilot" not in imported_names(ref_geo)
+
