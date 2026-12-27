@@ -24,13 +24,14 @@ used no third-party engineering package. Of these, 106 test the application
 and 97 the reference data; 198 need no display and 5 are the smoke test of
 the desktop view (section 8).
 
-Continuous integration, workflow "Independent reference tests", run 52018593294
-on commit 07e6622, 2026-12-26 22:32 UTC: the job "Python 3.12 - independent
+Continuous integration, workflow "Independent reference tests", run 52084438909
+on commit 9c9cb9a, 2026-12-27 08:56 UTC: the job "Python 3.12 - independent
 reference calculations" completed with success, including the step "Run the
-pilot test suite". Acceptance criterion AC-1 (all tests pass on Python 3.12 in
-continuous integration) is met by this run. That commit predates the desktop
-interface; continuous integration has not yet run the version with the
-interface.
+pilot test suite" (covering the core, the reference data generator checks and
+the presenter tests; the Tkinter window smoke test skips cleanly on the
+headless runner). Acceptance criterion AC-1 (all tests pass on Python 3.12 in
+continuous integration) is met by this run. (Earlier CI passes: run 52018593294
+on 07e6622 and run 52018882871 on 2affa09.)
 
 A passing run is evidence that the tests pass; it is not engineering
 verification. Acceptance criterion AC-8 remains open, see section 5.

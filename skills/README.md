@@ -82,8 +82,9 @@ Planned: Eurocode 2 and Eurocode 1 skills, added when the first skills and the p
 ### C. Verification Skills
 
 - [Independent Calculation and Benchmark](verification/independent-calculation-and-benchmark/SKILL.md)
-
-Planned: Benchmark Development, Unit and Regression Testing, Boundary and Numerical Checks, Engineering Verification and Evidence Reporting.
+- [Benchmark Design and Management](verification/benchmark-design-and-management/SKILL.md)
+- [Unit, Regression and Boundary Testing](verification/unit-regression-and-boundary-testing/SKILL.md)
+- [Engineering Verification and Evidence Reporting](verification/engineering-verification-and-evidence-reporting/SKILL.md)
 
 ### D. Supporting Resources
 
