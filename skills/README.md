@@ -75,10 +75,11 @@ A skill is ready for use when:
 
 ### B. Engineering Skills
 
+- [EC1 Wind Actions](engineering/ec1-wind-actions/SKILL.md) - reference data in `references/`
 - [EC3 Cross-Section Resistance](engineering/ec3-cross-section-resistance/SKILL.md) - reference data in `references/`
 - [EC3 Member Design and Stability](engineering/ec3-member-stability/SKILL.md) - reference data in `references/`
 
-Planned: Eurocode 2 and Eurocode 1 skills.
+Planned: Eurocode 2 reinforced concrete skill.
 
 ### C. Verification Skills
 
@@ -111,4 +112,4 @@ A skill must distinguish verified requirements from hypotheses and must not fabr
 
 Skills must remain portable across Codex, Gemini CLI, Qwen and other compatible agents. Provider-specific files are optional adapters, not the canonical source of the skill.
 
-Task profiles (Small, General, Advanced) describe task complexity and expected decomposition; they do not bind tasks to particular models.
+Task profiles (Small, General, Advanced) describe task complexity and expected decomposition; they do not bind tasks to particular models. For step-gated execution and runtime settings on small local models (such as Qwen 3.5 4B), see [USING_SKILLS_WITH_SMALL_MODELS.md](USING_SKILLS_WITH_SMALL_MODELS.md).

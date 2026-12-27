@@ -1,0 +1,7 @@
+{
+  "vb_0_m_s": 26.0,
+  "terrain_category": "II",
+  "building_m": {"h": 7.3, "d": 30.0, "b": 12.0},
+  "area_m2": 10.0,
+  "cpi_values": [0.0, 0.2]
+}

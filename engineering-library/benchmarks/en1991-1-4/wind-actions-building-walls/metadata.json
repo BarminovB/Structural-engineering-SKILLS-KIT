@@ -1,0 +1,71 @@
+{
+  "benchmark_id": "SESK-EC1-WIND-WALLS-001",
+  "title": "Wind peak velocity pressure profiles and rectangular building wall pressures to EN 1991-1-4:2005+A1:2010",
+  "discipline": "wind_actions",
+  "status": "draft_engineering_verification_pending",
+  "status_date": "2026-12-27",
+  "scope": "Peak velocity pressure qp(z) across terrain categories 0 to IV (Table 4.1, 0 < z <= 200 m) and vertical wall wind pressures (Zones A, B, C, D, E, Table 7.1, area interpolation Fig. 7.2, ze strips Fig. 7.4, internal pressure 7.2.9) for rectangular buildings with h/d <= 5 and cs*cd = 1.0, CEN recommended values.",
+  "standard": "EN 1991-1-4:2005+A1:2010",
+  "standard_generation": "first_generation",
+  "national_annex_basis": "CEN recommended values only (rho = 1.25 kg/m3, kI = 1.0, co = 1.0, cs*cd = 1.0)",
+  "units": {"length": "m", "area": "m2", "velocity": "m/s", "density": "kg/m3", "pressure": "kPa"},
+  "files": {
+    "input": "input.json",
+    "methodology": "methodology.md",
+    "independent_reference": "reference_calculation.py",
+    "reference_generator": "build_skill_references.py",
+    "reference_tests": "test_reference.py",
+    "verification_report": "verification_report.md"
+  },
+  "expected_results": {
+    "jrc_sx016a_hall": {
+      "qb_kPa": 0.4225,
+      "qp_7_3m_kPa": 0.911,
+      "cpe_D": 0.7,
+      "cpe_E": -0.3,
+      "we_D_kPa": 0.6375,
+      "wnet_E_min_kPa": -0.4556,
+      "tolerance_relative": 2e-3
+    }
+  },
+  "sources": [
+    {
+      "id": "jrc_sx016a_en_eu",
+      "type": "official_eurocodes_jrc_hosted_worked_example",
+      "title": "Example: Determination of loads on a building envelope (SX016a-EN-EU)",
+      "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/SX016a-EN-EU.pdf",
+      "access_date": "2026-12-27",
+      "use": "Published benchmark values for Category II qp(7.3 m) = 0.911 kPa and Zone D / Zone E wall pressures.",
+      "rights_status": "unresolved_link_and_cite",
+      "rights_note": "Cited and linked only; factual comparison values only."
+    },
+    {
+      "id": "eurocodeapplied_verification",
+      "type": "software_verification_document",
+      "title": "Quality Assurance & Verification for structural design calculations in website eurocodeapplied.com",
+      "authors": "C.K.",
+      "publisher": "eurocodeapplied.com",
+      "date": "2026-11-10",
+      "url": "https://eurocodeapplied.com/verification",
+      "access_date": "2026-12-27",
+      "use": "Pages 2-7: JRC SX016a comparison and 11-height Category III qp(z) profile comparison (z = 0.01 m to 50 m, vb = 30 m/s).",
+      "rights_status": "unresolved_link_and_cite",
+      "rights_note": "Cited and linked only; factual comparison values only."
+    },
+    {
+      "id": "en_1991_1_4_2005_a1_2010",
+      "type": "normative_standard_reference",
+      "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures - Part 1-4: General actions - Wind actions",
+      "clauses": ["4.2", "4.3.1", "4.3.2", "4.4", "4.5", "5.2", "6.2", "7.2.1", "7.2.2", "7.2.9"],
+      "use": "Normative basis.",
+      "rights_status": "licensed_standard_not_accessed",
+      "rights_note": "Parameters and formulas were corroborated from secondary sources and await confirmation against the licensed standard."
+    }
+  ],
+  "limitations": [
+    "First-generation EN 1991-1-4 CEN recommended values only; no National Annex overrides.",
+    "Heights 0 < z <= 200 m and building wall ratios h/d <= 5.0 only.",
+    "Quasi-static structures with cs*cd = 1.0 only; dynamic response, roofs, canopies and cylinders are excluded.",
+    "Draft - Engineering Verification Pending; not approved for design use."
+  ]
+}

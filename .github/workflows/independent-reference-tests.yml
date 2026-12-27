@@ -35,6 +35,9 @@ jobs:
       - name: Run EN 1991-1-4 reference tests
         run: python -m pytest -q engineering-library/benchmarks/en1991-1-4/peak-velocity-pressure-terrain-iii/test_reference.py
 
+      - name: Run EN 1991-1-4 building walls reference tests
+        run: python -m pytest -q engineering-library/benchmarks/en1991-1-4/wind-actions-building-walls/test_reference.py
+
       - name: Run EN 1993-1-1 reference tests
         run: python -m pytest -q engineering-library/benchmarks/en1993-1-1/cross-section-classification-ipe300-s235/test_reference.py
 

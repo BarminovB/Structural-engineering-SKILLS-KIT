@@ -1,0 +1,132 @@
+{
+  "title": "EN 1991-1-4:2005+A1:2010 terrain categories (Table 4.1) and vertical wall pressure coefficients (Table 7.1), CEN recommended",
+  "status": "Draft - Engineering Verification Pending. Not for design use.",
+  "generator": "engineering-library/benchmarks/en1991-1-4/wind-actions-building-walls/build_skill_references.py",
+  "date": "2026-12-27",
+  "basis": {
+    "standard": "EN 1991-1-4:2005+A1:2010",
+    "national_annex": "CEN recommended values only",
+    "rho_kg_m3": 1.25,
+    "k_I": 1.0,
+    "z0_II_m": 0.05,
+    "z_max_m": 200.0,
+    "co_default": 1.0,
+    "cs_cd_default": 1.0
+  },
+  "terrain_table_4_1": [
+    {
+      "category": "0",
+      "z0_m": 0.003,
+      "z_min_m": 1.0,
+      "kr": 0.1560357772
+    },
+    {
+      "category": "I",
+      "z0_m": 0.01,
+      "z_min_m": 1.0,
+      "kr": 0.1697562218
+    },
+    {
+      "category": "II",
+      "z0_m": 0.05,
+      "z_min_m": 2.0,
+      "kr": 0.19
+    },
+    {
+      "category": "III",
+      "z0_m": 0.3,
+      "z_min_m": 5.0,
+      "kr": 0.2153893316
+    },
+    {
+      "category": "IV",
+      "z0_m": 1.0,
+      "z_min_m": 10.0,
+      "kr": 0.2343288173
+    }
+  ],
+  "wall_cpe_table_7_1": [
+    {
+      "h_over_d": 0.25,
+      "zones": {
+        "A": {
+          "cpe_10": -1.2,
+          "cpe_1": -1.4
+        },
+        "B": {
+          "cpe_10": -0.8,
+          "cpe_1": -1.1
+        },
+        "C": {
+          "cpe_10": -0.5,
+          "cpe_1": -0.5
+        },
+        "D": {
+          "cpe_10": 0.7,
+          "cpe_1": 1.0
+        },
+        "E": {
+          "cpe_10": -0.3,
+          "cpe_1": -0.3
+        }
+      }
+    },
+    {
+      "h_over_d": 1.0,
+      "zones": {
+        "A": {
+          "cpe_10": -1.2,
+          "cpe_1": -1.4
+        },
+        "B": {
+          "cpe_10": -0.8,
+          "cpe_1": -1.1
+        },
+        "C": {
+          "cpe_10": -0.5,
+          "cpe_1": -0.5
+        },
+        "D": {
+          "cpe_10": 0.8,
+          "cpe_1": 1.0
+        },
+        "E": {
+          "cpe_10": -0.5,
+          "cpe_1": -0.5
+        }
+      }
+    },
+    {
+      "h_over_d": 5.0,
+      "zones": {
+        "A": {
+          "cpe_10": -1.2,
+          "cpe_1": -1.4
+        },
+        "B": {
+          "cpe_10": -0.8,
+          "cpe_1": -1.1
+        },
+        "C": {
+          "cpe_10": -0.5,
+          "cpe_1": -0.5
+        },
+        "D": {
+          "cpe_10": 0.8,
+          "cpe_1": 1.0
+        },
+        "E": {
+          "cpe_10": -0.7,
+          "cpe_1": -0.7
+        }
+      }
+    }
+  ],
+  "interpolation_rules": {
+    "h_over_d_below_0_25": "clamp to h/d = 0.25 row",
+    "h_over_d_between_0_25_and_1_0": "linear interpolation between 0.25 and 1.0",
+    "h_over_d_between_1_0_and_5_0": "linear interpolation between 1.0 and 5.0",
+    "h_over_d_above_5_0": "out of scope (raise ValueError)",
+    "loaded_area_between_1_and_10_m2": "cpe = cpe_1 - (cpe_1 - cpe_10) * log10(A_m2)"
+  }
+}

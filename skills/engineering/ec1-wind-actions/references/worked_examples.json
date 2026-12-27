@@ -1,0 +1,153 @@
+{
+  "title": "Published comparison examples for EN 1991-1-4:2005+A1:2010 wind velocity pressure and building walls",
+  "status": "Published comparison targets; pending engineering verification against the licensed standard.",
+  "generator": "engineering-library/benchmarks/en1991-1-4/wind-actions-building-walls/build_skill_references.py",
+  "date": "2026-12-27",
+  "sources": [
+    {
+      "id": "jrc_sx016a_en_eu",
+      "title": "Worked Example: Determination of loads on a building envelope (SX016a-EN-EU)",
+      "publisher": "European Commission Joint Research Centre (JRC)",
+      "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/SX016a-EN-EU.pdf",
+      "rights_status": "unresolved_link_and_cite"
+    },
+    {
+      "id": "eurocodeapplied_verification_en1991",
+      "title": "Quality Assurance & Verification for structural design calculations in eurocodeapplied.com (pp. 2-6)",
+      "publisher": "eurocodeapplied.com",
+      "date": "2026-11-10",
+      "url": "https://eurocodeapplied.com/verification",
+      "rights_status": "unresolved_link_and_cite"
+    }
+  ],
+  "qp_cases": [
+    {
+      "id": "jrc_sx016a_cat_ii_z_7_3m",
+      "source": "jrc_sx016a_en_eu",
+      "input": {
+        "z_m": 7.3,
+        "vb_0_m_s": 26.0,
+        "terrain_category": "II"
+      },
+      "expected": {
+        "qb_kPa": {
+          "value": 0.4225,
+          "rel_tol": 1e-06
+        },
+        "qp_kPa": {
+          "value": 0.911,
+          "rel_tol": 0.0015
+        }
+      }
+    },
+    {
+      "id": "sesk_cat_iii_z_15m",
+      "source": "jrc_sx016a_en_eu",
+      "input": {
+        "z_m": 15.0,
+        "vb_0_m_s": 26.0,
+        "terrain_category": "III"
+      },
+      "expected": {
+        "kr": {
+          "value": 0.2153893316,
+          "rel_tol": 1e-07
+        },
+        "cr": {
+          "value": 0.8426080202,
+          "rel_tol": 1e-07
+        },
+        "Iv": {
+          "value": 0.2556222186,
+          "rel_tol": 1e-07
+        },
+        "qp_Pa": {
+          "value": 836.7231081,
+          "rel_tol": 1e-07
+        }
+      }
+    }
+  ],
+  "profile_cat_iii_vb_30_cases": [
+    {
+      "z_m": 0.01,
+      "qp_kPa": 0.72
+    },
+    {
+      "z_m": 5.0,
+      "qp_kPa": 0.72
+    },
+    {
+      "z_m": 5.5,
+      "qp_kPa": 0.752
+    },
+    {
+      "z_m": 10.0,
+      "qp_kPa": 0.961
+    },
+    {
+      "z_m": 20.0,
+      "qp_kPa": 1.227
+    },
+    {
+      "z_m": 25.0,
+      "qp_kPa": 1.318
+    },
+    {
+      "z_m": 30.0,
+      "qp_kPa": 1.395
+    },
+    {
+      "z_m": 35.0,
+      "qp_kPa": 1.46
+    },
+    {
+      "z_m": 40.0,
+      "qp_kPa": 1.519
+    },
+    {
+      "z_m": 45.0,
+      "qp_kPa": 1.57
+    },
+    {
+      "z_m": 50.0,
+      "qp_kPa": 1.618
+    }
+  ],
+  "building_wall_cases": [
+    {
+      "id": "jrc_sx016a_hall_walls_D_and_E",
+      "source": "jrc_sx016a_en_eu",
+      "input": {
+        "vb_0_m_s": 26.0,
+        "terrain_category": "II",
+        "h_m": 7.3,
+        "d_m": 30.0,
+        "b_m": 12.0,
+        "area_m2": 10.0,
+        "cpi_values": [
+          0.0,
+          0.2
+        ]
+      },
+      "expected": {
+        "cpe_D": {
+          "value": 0.7,
+          "rel_tol": 1e-06
+        },
+        "cpe_E": {
+          "value": -0.3,
+          "rel_tol": 1e-06
+        },
+        "we_D_kPa": {
+          "value": 0.6375,
+          "rel_tol": 0.002
+        },
+        "wnet_E_min_suction_kPa": {
+          "value": -0.4556,
+          "rel_tol": 0.002
+        }
+      }
+    }
+  ]
+}
