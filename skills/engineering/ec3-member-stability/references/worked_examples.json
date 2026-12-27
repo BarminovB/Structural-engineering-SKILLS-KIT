@@ -1,0 +1,252 @@
+{
+  "title": "Published member stability comparison examples for EN 1993-1-1:2005 (CEN recommended values)",
+  "status": "Published comparison targets; pending engineering verification against the licensed standard.",
+  "generator": "engineering-library/benchmarks/en1993-1-1/member-stability-rolled-ih/build_skill_references.py",
+  "date": "2026-12-27",
+  "sources": [
+    {
+      "id": "steel_alliance_msb_part8",
+      "title": "Steel Buildings in Europe. Multi-Storey Steel Buildings. Part 8: Design software - Section Capacity",
+      "publisher": "Steel Alliance (CTICM and SCI)",
+      "date": "2010-02",
+      "url": "https://steelconstruction.info/upload/Wiki-Files/8/8f/SBE_MS8.pdf",
+      "rights_status": "unresolved_link_and_cite"
+    },
+    {
+      "id": "eurocodeapplied_verification_coimbra_2014",
+      "title": "Quality Assurance & Verification for structural design calculations in eurocodeapplied.com (pp. 56-59, citing R. Simoes, Design of Members, Brussels Eurocodes workshop, 2014)",
+      "publisher": "eurocodeapplied.com",
+      "date": "2026-11-10",
+      "url": "https://eurocodeapplied.com/verification",
+      "rights_status": "unresolved_link_and_cite"
+    }
+  ],
+  "cases": [
+    {
+      "id": "sbe_ms8_ex1_ipe500_s355_ltb",
+      "source": "steel_alliance_msb_part8",
+      "description": "Worked Example 1: IPE 500 S355 LTB resistance over L = 3.8 m with triangular end-moment diagram (psi = 0, C1 = 1.77), rolled LTB method 6.3.2.3 with modification factor f.",
+      "input": {
+        "profile": "IPE500",
+        "fy": 355.0,
+        "section_class": 1,
+        "Lcr_y_mm": 3800.0,
+        "Lcr_z_mm": 3800.0,
+        "LLT_mm": 3800.0,
+        "N_Ed_kN": 0.0,
+        "M_y_Ed_kNm": 444.0,
+        "psi": 0.0,
+        "c1_override": 1.77,
+        "ltb_method": "rolled_6_3_2_3",
+        "use_f": true,
+        "source_section_properties": {
+          "Wy": 2194000.0,
+          "Iz": 21420000.0,
+          "It": 893000.0,
+          "Iw": 1249000000000.0
+        }
+      },
+      "expected": {
+        "M_cr_kNm": {
+          "value": 1556.0,
+          "rel_tol": 0.003
+        },
+        "lambda_bar_LT": {
+          "value": 0.708,
+          "rel_tol": 0.003
+        },
+        "chi_LT": {
+          "value": 0.822,
+          "rel_tol": 0.003
+        },
+        "f": {
+          "value": 0.877,
+          "rel_tol": 0.003
+        },
+        "chi_LT_mod": {
+          "value": 0.937,
+          "rel_tol": 0.003
+        },
+        "M_b_Rd_kNm": {
+          "value": 730.0,
+          "rel_tol": 0.003
+        }
+      }
+    },
+    {
+      "id": "sbe_ms8_ex2_ipe450_s355_nm_interaction",
+      "source": "steel_alliance_msb_part8",
+      "description": "Worked Example 2: IPE 450 S355 under N_Ed = 127 kN and uniform M_y,Ed = 356 kNm (psi = 1.0, C1 = 1.0), L = 1.7 m, Class 1, Annex B interaction.",
+      "input": {
+        "profile": "IPE450",
+        "fy": 355.0,
+        "section_class": 1,
+        "Lcr_y_mm": 1700.0,
+        "Lcr_z_mm": 1700.0,
+        "LLT_mm": 1700.0,
+        "N_Ed_kN": 127.0,
+        "M_y_Ed_kNm": 356.0,
+        "psi": 1.0,
+        "c1_override": 1.0,
+        "ltb_method": "rolled_6_3_2_3",
+        "use_f": true
+      },
+      "expected": {
+        "N_b_y_Rd_kN": {
+          "value": 3507.0,
+          "rel_tol": 0.002
+        },
+        "N_b_z_Rd_kN": {
+          "value": 3034.0,
+          "rel_tol": 0.002
+        },
+        "M_cr_kNm": {
+          "value": 2733.0,
+          "rel_tol": 0.003
+        },
+        "lambda_bar_LT": {
+          "value": 0.47,
+          "rel_tol": 0.003
+        },
+        "chi_LT": {
+          "value": 0.961,
+          "rel_tol": 0.002
+        },
+        "M_b_Rd_kNm": {
+          "value": 581.0,
+          "rel_tol": 0.002
+        },
+        "k_yy": {
+          "value": 0.997,
+          "rel_tol": 0.002
+        },
+        "k_zy": {
+          "value": 0.997,
+          "rel_tol": 0.002
+        },
+        "eq_6_61": {
+          "value": 0.647,
+          "rel_tol": 0.003
+        },
+        "eq_6_62": {
+          "value": 0.653,
+          "rel_tol": 0.003
+        }
+      }
+    },
+    {
+      "id": "sbe_ms8_ex4_ipe500_s235_compression_and_torsion",
+      "source": "steel_alliance_msb_part8",
+      "description": "Worked Example 4: IPE 500 S235 pure compression (Class 3), L_y = L_z = L_T = 3.8 m, flexural and torsional buckling.",
+      "input": {
+        "profile": "IPE500",
+        "fy": 235.0,
+        "section_class": 3,
+        "Lcr_y_mm": 3800.0,
+        "Lcr_z_mm": 3800.0,
+        "Lcr_T_mm": 3800.0,
+        "LLT_mm": 3800.0,
+        "N_Ed_kN": 1500.0,
+        "M_y_Ed_kNm": 0.0,
+        "psi": 1.0,
+        "source_section_properties": {
+          "A": 11600.0,
+          "iy": 204.0,
+          "iz": 43.1,
+          "It": 893000.0,
+          "Iw": 1249000000000.0
+        }
+      },
+      "expected": {
+        "N_b_y_Rd_kN": {
+          "value": 2726.0,
+          "rel_tol": 0.002
+        },
+        "chi_z": {
+          "value": 0.632,
+          "rel_tol": 0.008
+        },
+        "N_b_z_Rd_kN": {
+          "value": 1723.0,
+          "rel_tol": 0.008
+        },
+        "N_cr_T_kN": {
+          "value": 5787.0,
+          "rel_tol": 0.002
+        },
+        "lambda_bar_T": {
+          "value": 0.686,
+          "rel_tol": 0.002
+        },
+        "chi_T": {
+          "value": 0.791,
+          "rel_tol": 0.002
+        },
+        "N_b_T_Rd_kN": {
+          "value": 2156.0,
+          "rel_tol": 0.002
+        }
+      }
+    },
+    {
+      "id": "coimbra_ex3_heb320_s355_beam_column_double_curvature",
+      "source": "eurocodeapplied_verification_coimbra_2014",
+      "description": "Example 3 (HEB 320, S355, h/b = 1.067 <= 1.2 -> curves b/c): L = 4.335 m, N_Ed = 1704 kN, M_y,Ed = 24.8 kNm, linear double-curvature psi = -0.43, Method 2 (Annex B).",
+      "input": {
+        "profile": "HEB320",
+        "fy": 355.0,
+        "section_class": 1,
+        "Lcr_y_mm": 4335.0,
+        "Lcr_z_mm": 4335.0,
+        "LLT_mm": 4335.0,
+        "N_Ed_kN": 1704.0,
+        "M_y_Ed_kNm": 24.8,
+        "psi": -0.43,
+        "ltb_method": "rolled_6_3_2_3",
+        "use_f": true
+      },
+      "expected": {
+        "lambda_bar_y": {
+          "value": 0.41,
+          "rel_tol": 0.005
+        },
+        "chi_y": {
+          "value": 0.922,
+          "rel_tol": 0.003
+        },
+        "lambda_bar_z": {
+          "value": 0.75,
+          "rel_tol": 0.005
+        },
+        "chi_z": {
+          "value": 0.694,
+          "rel_tol": 0.005
+        },
+        "chi_LT_mod": {
+          "value": 1.0,
+          "rel_tol": 0.001
+        },
+        "C_my": {
+          "value": 0.428,
+          "rel_tol": 0.003
+        },
+        "k_yy": {
+          "value": 0.457,
+          "rel_tol": 0.005
+        },
+        "k_zy": {
+          "value": 0.819,
+          "rel_tol": 0.005
+        },
+        "eq_6_61": {
+          "value": 0.338,
+          "rel_tol": 0.008
+        },
+        "eq_6_62": {
+          "value": 0.456,
+          "rel_tol": 0.008
+        }
+      }
+    }
+  ]
+}

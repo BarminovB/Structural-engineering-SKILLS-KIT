@@ -1,0 +1,10 @@
+{
+  "profile": "IPE450",
+  "dimensions_mm": {"h": 450.0, "b": 190.0, "tw": 9.4, "tf": 14.6, "r": 21.0},
+  "fy_MPa": 355.0,
+  "section_class": 1,
+  "buckling_lengths_mm": {"Lcr_y": 1700.0, "Lcr_z": 1700.0, "LLT": 1700.0},
+  "actions": {"N_Ed_kN": 127.0, "M_y_Ed_kNm": 356.0, "psi": 1.0},
+  "ltb_method": "rolled_6_3_2_3",
+  "interaction_method": "annex_b_method_2"
+}

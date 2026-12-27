@@ -38,5 +38,8 @@ jobs:
       - name: Run EN 1993-1-1 reference tests
         run: python -m pytest -q engineering-library/benchmarks/en1993-1-1/cross-section-classification-ipe300-s235/test_reference.py
 
+      - name: Run EN 1993-1-1 member stability reference tests
+        run: python -m pytest -q engineering-library/benchmarks/en1993-1-1/member-stability-rolled-ih/test_reference.py
+
       - name: Run the pilot test suite
         run: python -m pytest -q pilot/ec3-cross-section

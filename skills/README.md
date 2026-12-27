@@ -76,8 +76,9 @@ A skill is ready for use when:
 ### B. Engineering Skills
 
 - [EC3 Cross-Section Resistance](engineering/ec3-cross-section-resistance/SKILL.md) - reference data in `references/`
+- [EC3 Member Design and Stability](engineering/ec3-member-stability/SKILL.md) - reference data in `references/`
 
-Planned: Eurocode 2 and Eurocode 1 skills, added when the first skills and the pilot establish a reusable pattern.
+Planned: Eurocode 2 and Eurocode 1 skills.
 
 ### C. Verification Skills
 

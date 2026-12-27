@@ -1,0 +1,100 @@
+{
+  "benchmark_id": "SESK-EC3-MEMBER-STABILITY-001",
+  "title": "Member buckling and beam-column stability of rolled I/H sections to EN 1993-1-1:2005",
+  "discipline": "steel_structures",
+  "status": "draft_engineering_verification_pending",
+  "status_date": "2026-12-27",
+  "scope": "Flexural and torsional buckling (6.3.1), lateral-torsional buckling (6.3.2.2 and 6.3.2.3), and combined axial compression and major-axis bending (6.3.3 with Annex B / Method 2) for uniform doubly symmetric rolled I/H sections (Classes 1, 2 and 3, S235/S275/S355), CEN recommended values.",
+  "standard": "EN 1993-1-1:2005",
+  "standard_generation": "first_generation",
+  "national_annex_basis": "CEN recommended values only; gamma_M1 = 1.0; E = 210000 MPa; G = 81000 MPa",
+  "units": {
+    "length": "mm",
+    "area": "mm2",
+    "inertia_and_torsion": "mm4",
+    "warping": "mm6",
+    "modulus": "mm3",
+    "stress": "MPa",
+    "force": "kN",
+    "moment": "kNm"
+  },
+  "files": {
+    "input": "input.json",
+    "methodology": "methodology.md",
+    "independent_reference": "reference_calculation.py",
+    "reference_generator": "build_skill_references.py",
+    "reference_tests": "test_reference.py",
+    "verification_report": "verification_report.md"
+  },
+  "expected_results": {
+    "primary_case_ipe450_s355_nm": {
+      "N_b_y_Rd_kN": 3507.0,
+      "N_b_z_Rd_kN": 3034.0,
+      "M_cr_kNm": 2733.0,
+      "lambda_bar_LT": 0.470,
+      "chi_LT": 0.961,
+      "M_b_Rd_kNm": 581.0,
+      "k_yy": 0.997,
+      "k_zy": 0.997,
+      "eq_6_61": 0.647,
+      "eq_6_62": 0.653,
+      "tolerance_relative": 3e-3
+    }
+  },
+  "sources": [
+    {
+      "id": "steel_alliance_msb_part8",
+      "type": "published_worked_examples",
+      "title": "Steel Buildings in Europe. Multi-Storey Steel Buildings. Part 8: Design software - Section Capacity",
+      "publisher": "Steel Alliance (ArcelorMittal, Peiner Traeger, Corus), prepared by CTICM and SCI",
+      "date": "2010-02",
+      "url": "https://steelconstruction.info/upload/Wiki-Files/8/8f/SBE_MS8.pdf",
+      "access_date": "2026-12-27",
+      "use": "Worked Examples 1 (IPE 500 S355 LTB), 2 (IPE 450 S355 N+My with Annex B) and 4 (IPE 500 S235 flexural and torsional compression).",
+      "rights_status": "unresolved_link_and_cite",
+      "rights_note": "Cited and linked only; only factual inputs and numerical results are used as comparison targets."
+    },
+    {
+      "id": "sci_p362",
+      "type": "design_guide",
+      "title": "Steel Building Design: Concise Eurocodes. SCI Publication P362",
+      "authors": "M. E. Brettle, D. G. Brown",
+      "publisher": "The Steel Construction Institute",
+      "date": "2009",
+      "url": "https://steelconstruction.info/upload/Wiki-Files/6/6a/SCI_P362.pdf",
+      "access_date": "2026-12-27",
+      "use": "Cross-check of clauses 6.3.1 to 6.3.3, Table 6.4 C1 end-moment values and Appendix D Annex B rules (filtering out UK NA overrides).",
+      "rights_status": "permission_required_for_reproduction",
+      "rights_note": "Cited and linked only; no text, table layout or figure is reproduced."
+    },
+    {
+      "id": "eurocodeapplied_verification",
+      "type": "software_verification_document",
+      "title": "Quality Assurance & Verification for structural design calculations in website eurocodeapplied.com",
+      "authors": "C.K.",
+      "publisher": "eurocodeapplied.com",
+      "date": "2026-11-10",
+      "url": "https://eurocodeapplied.com/verification",
+      "access_date": "2026-12-27",
+      "use": "Pages 56-59: HEB 320 S355 double-curvature beam-column benchmark (citing R. Simoes, Brussels 2014 Eurocode workshop) and CEN NDP verification.",
+      "rights_status": "unresolved_link_and_cite",
+      "rights_note": "Cited and linked only; factual comparison values only."
+    },
+    {
+      "id": "en_1993_1_1_2005",
+      "type": "normative_standard_reference",
+      "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures - Part 1-1",
+      "clauses": ["3.2.6", "6.1", "6.3.1", "6.3.2", "6.3.3", "Annex B"],
+      "use": "Normative basis.",
+      "rights_status": "licensed_standard_not_accessed",
+      "rights_note": "Formulas and parameters were cross-checked from the secondary sources above and await confirmation against the licensed standard."
+    }
+  ],
+  "limitations": [
+    "Uniform doubly symmetric rolled I/H sections with equal flanges only (tf <= 100 mm).",
+    "Classes 1, 2 and 3 only; Class 4 effective cross-sections are excluded.",
+    "CEN recommended values only (gamma_M1 = 1.0, rolled LTB 6.3.2.3 with lambda_LT,0 = 0.4 and beta = 0.75); no National Annex overrides.",
+    "Major-axis bending with axial compression only; biaxial bending (Mz,Ed != 0), torsion and destabilising transverse loads without an explicit Mcr are excluded.",
+    "Draft - Engineering Verification Pending; not approved for design use."
+  ]
+}

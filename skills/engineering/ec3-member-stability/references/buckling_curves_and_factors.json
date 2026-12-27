@@ -1,0 +1,122 @@
+{
+  "title": "EN 1993-1-1:2005 member buckling parameters and Annex B expressions (CEN recommended)",
+  "status": "Draft - Engineering Verification Pending. Transcribed from secondary sources; not for design use.",
+  "generator": "engineering-library/benchmarks/en1993-1-1/member-stability-rolled-ih/build_skill_references.py",
+  "date": "2026-12-27",
+  "basis": {
+    "standard": "EN 1993-1-1:2005",
+    "national_annex": "CEN recommended values only; gamma_M1 = 1.0",
+    "E_MPa": 210000.0,
+    "G_MPa": 81000.0,
+    "gamma_M1": 1.0
+  },
+  "imperfection_factors_table_6_1": {
+    "a0": 0.13,
+    "a": 0.21,
+    "b": 0.34,
+    "c": 0.49,
+    "d": 0.76
+  },
+  "flexural_curves_rolled_ih_table_6_2": [
+    {
+      "condition": "h/b > 1.2 and tf <= 40",
+      "axis_y": "a",
+      "axis_z": "b"
+    },
+    {
+      "condition": "h/b > 1.2 and 40 < tf <= 100",
+      "axis_y": "b",
+      "axis_z": "c"
+    },
+    {
+      "condition": "h/b <= 1.2 and tf <= 100",
+      "axis_y": "b",
+      "axis_z": "c"
+    }
+  ],
+  "ltb_methods": {
+    "rolled_6_3_2_3": {
+      "clause": "6.3.2.3",
+      "lambda_bar_LT_0": 0.4,
+      "beta": 0.75,
+      "curves_rolled_ih": [
+        {
+          "condition": "h/b <= 2.0",
+          "curve": "b"
+        },
+        {
+          "condition": "h/b > 2.0",
+          "curve": "c"
+        }
+      ],
+      "kc_linear_end_moments": "1 / (1.33 - 0.33 * psi)",
+      "f_expression": "min(1.0, 1.0 - 0.5 * (1.0 - kc) * (1.0 - 2.0 * (lambda_bar_LT - 0.8) ** 2))"
+    },
+    "general_6_3_2_2": {
+      "clause": "6.3.2.2",
+      "lambda_bar_LT_0": 0.2,
+      "beta": 1.0,
+      "curves_rolled_ih": [
+        {
+          "condition": "h/b <= 2.0",
+          "curve": "a"
+        },
+        {
+          "condition": "h/b > 2.0",
+          "curve": "b"
+        }
+      ]
+    }
+  },
+  "c1_linear_end_moments_table": [
+    {
+      "psi": -1.0,
+      "C1": 2.76
+    },
+    {
+      "psi": -0.75,
+      "C1": 2.49
+    },
+    {
+      "psi": -0.5,
+      "C1": 2.24
+    },
+    {
+      "psi": -0.25,
+      "C1": 2.0
+    },
+    {
+      "psi": 0.0,
+      "C1": 1.77
+    },
+    {
+      "psi": 0.25,
+      "C1": 1.56
+    },
+    {
+      "psi": 0.5,
+      "C1": 1.36
+    },
+    {
+      "psi": 0.75,
+      "C1": 1.17
+    },
+    {
+      "psi": 1.0,
+      "C1": 1.0
+    }
+  ],
+  "annex_b_method_2": {
+    "C_my_linear_non_sway": "max(0.4, 0.6 + 0.4 * psi)",
+    "C_my_sway": 0.9,
+    "class_1_2": {
+      "k_yy": "C_my * (1.0 + min(lambda_bar_y - 0.2, 0.8) * (N_Ed / N_b_y_Rd))",
+      "k_zy_lambda_z_lt_0_4": "min(0.6 + lambda_bar_z, 1.0 - (0.1 / (C_mLT - 0.25)) * (N_Ed / N_b_z_Rd))",
+      "k_zy_lambda_z_ge_0_4": "max(1.0 - (0.1 * lambda_bar_z / (C_mLT - 0.25)) * (N_Ed / N_b_z_Rd), 1.0 - (0.1 / (C_mLT - 0.25)) * (N_Ed / N_b_z_Rd))"
+    },
+    "class_3": {
+      "k_yy": "C_my * (1.0 + min(0.6 * lambda_bar_y, 0.6) * (N_Ed / N_b_y_Rd))",
+      "k_zy": "max(1.0 - (0.05 * lambda_bar_z / (C_mLT - 0.25)) * (N_Ed / N_b_z_Rd), 1.0 - (0.05 / (C_mLT - 0.25)) * (N_Ed / N_b_z_Rd))"
+    }
+  }
+}
