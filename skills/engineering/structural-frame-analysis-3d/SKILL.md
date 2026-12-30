@@ -28,6 +28,10 @@ In scope:
   masses $M_{\text{eff},n}$.
 - Rayleigh's quotient fundamental period $T_1$ (`EN 1998-1` §4.3.3.2.2(3),
   eq. `4.9`).
+- Sway sensitivity check $\theta = P d_r / (V h)$ and $\alpha_{cr} = 1/\theta$
+  (`EN 1993-1-1 §5.2.1` / `EN 1998-1 §4.4.2.2`) with amplification $1/(1-\theta)$.
+- Multi-mode response spectrum combination (`SRSS` and Der Kiureghian `CQC`,
+  `EN 1998-1 §4.3.3.3.2`).
 
 Out of scope (must raise `ValueError` or be rejected explicitly):
 - Timoshenko shear deformation; warping torsion (`7-DOF` thin-walled beams).

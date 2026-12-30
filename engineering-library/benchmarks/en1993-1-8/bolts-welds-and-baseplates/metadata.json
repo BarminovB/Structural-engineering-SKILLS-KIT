@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "SESK-EC3-CONN-001",
+  "title": "EN 1993-1-8:2005 bolt Table 3.4, fillet weld §4.5.3 and column baseplate §6.2.5 checks",
+  "discipline": "steel_connections",
+  "status": "draft_steel_connections_verification_pending",
+  "status_date": "2026-12-27",
+  "scope": "Non-preloaded metric bolts (M12-M30, 4.6/5.6/8.8/10.9) in shear, bearing, tension and interaction (Table 3.4), fillet welds (§4.5.3.2 directional and §4.5.3.3 simplified), and concentric column baseplates in compression (§6.2.5), CEN recommended values.",
+  "standard": "EN 1993-1-8:2005",
+  "files": {
+    "independent_reference": "reference_calculation.py",
+    "reference_generator": "build_skill_references.py",
+    "reference_tests": "test_reference.py",
+    "verification_report": "verification_report.md"
+  },
+  "limitations": [
+    "Preloaded slip-resistant bolts (Category B/C), block tearing (§3.10.2), prying T-stubs and moment-resisting baseplates excluded.",
+    "Draft - Steel Connections Verification Pending; not approved for design use."
+  ]
+}

@@ -600,3 +600,60 @@ def interpolate_spectrum(points: Sequence[Sequence[float]], period: float) -> fl
         if t0 <= period <= t1:
             return s0 + (s1 - s0) * (period - t0) / (t1 - t0)
     return pts[-1][1]
+
+
+def p_delta_sway_sensitivity(
+    storey_vertical_load_N: float,
+    storey_horizontal_shear_N: float,
+    storey_drift_m: float,
+    storey_height_m: float,
+) -> dict:
+    """EN 1993-1-1 §5.2.1(4)B (alpha_cr) and EN 1998-1 §4.4.2.2 (theta) sway sensitivity."""
+    P = _validate_positive("storey_vertical_load_N", storey_vertical_load_N)
+    V = _validate_positive("storey_horizontal_shear_N", storey_horizontal_shear_N)
+    dr = _validate_positive("storey_drift_m", storey_drift_m)
+    h = _validate_positive("storey_height_m", storey_height_m)
+    theta = (P * dr) / (V * h)
+    alpha_cr = 1.0 / theta
+    if theta <= 0.10:
+        regime, k_amp = "first_order_sufficient", 1.0
+    elif theta <= 0.20:
+        regime, k_amp = "amplified_sway_required", 1.0 / (1.0 - theta)
+    elif theta <= 1.0 / 3.0:
+        regime, k_amp = "ec3_amplified_only_ec8_second_order_required", 1.0 / (1.0 - theta)
+    else:
+        regime, k_amp = "full_nonlinear_second_order_required", float("inf")
+    return {"theta": theta, "alpha_cr": alpha_cr, "amplification_factor": k_amp, "regime": regime}
+
+
+def cqc_correlation(omega_i: float, omega_j: float, xi_i: float = 0.05, xi_j: float = 0.05) -> float:
+    """Der Kiureghian (1981) CQC modal correlation coefficient rho_ij (EN 1998-1 §4.3.3.3.2)."""
+    wi = _validate_positive("omega_i", omega_i)
+    wj = _validate_positive("omega_j", omega_j)
+    xi = _validate_positive("xi_i", xi_i)
+    xj = _validate_positive("xi_j", xi_j)
+    r = wj / wi
+    num = 8.0 * math.sqrt(xi * xj) * (xi + r * xj) * (r ** 1.5)
+    den = (1.0 - r * r) ** 2 + 4.0 * xi * xj * r * (1.0 + r * r) + 4.0 * (xi * xi + xj * xj) * (r * r)
+    return num / den
+
+
+def combine_modal_responses(
+    modal_values: Sequence[float],
+    omegas: Sequence[float],
+    method: str = "CQC",
+    damping_ratio: float = 0.05,
+) -> float:
+    """Combine modal peak responses by SRSS or CQC (EN 1998-1 §4.3.3.3.2)."""
+    if len(modal_values) != len(omegas) or not modal_values:
+        raise ValueError("modal_values and omegas must be non-empty sequences of equal length")
+    if method == "SRSS":
+        return math.sqrt(sum(float(v) ** 2 for v in modal_values))
+    if method == "CQC":
+        total = 0.0
+        for i, vi in enumerate(modal_values):
+            for j, vj in enumerate(modal_values):
+                rho = cqc_correlation(omegas[i], omegas[j], damping_ratio, damping_ratio)
+                total += rho * float(vi) * float(vj)
+        return math.sqrt(max(total, 0.0))
+    raise ValueError("method must be 'SRSS' or 'CQC'")

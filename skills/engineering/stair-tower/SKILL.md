@@ -49,7 +49,10 @@ seismic site parameters.
 ## 6. Equations, units and assumptions
 
 Delegates Eurocode and 3D FEM equations to the composed skills; uses $\psi_{0,Q} = 0.7$
-for Category C stairs/access and $\psi_E = 0.3$ for seismic mass.
+for Category C stairs/access and $\psi_E = 0.3$ for seismic mass. Unit
+boundaries: convert `A_mm2 * 1e-6` (`m2`), `I_mm4 * 1e-12` (`m4`), `kN/m2 * 1000`
+(`Pa`) into `structural-frame-analysis-3d`, and `N / 1000` (`kN`), `m * 1000`
+(`mm`) for reactions and `H/200` drift reporting.
 
 ## 7. Expected output structure
 

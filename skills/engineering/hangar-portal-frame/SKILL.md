@@ -68,6 +68,15 @@ sway sensitivity check ($\alpha_{cr} \ge 10$) for slender unbraced frames.
   $\gamma_Q = 1.50$, $\psi_{0,s} = 0.5$, $\psi_{0,w} = 0.6$), snow projection
   ($q_s = 0.8 s_k s \cos\alpha$ per sloped metre) and SLS limits ($L/200$, $h_e/150$).
 
+### Unit-conversion boundary table (mandatory when composing modules)
+
+| Boundary | From skill | To skill | Exact conversion |
+|---|---|---|---|
+| Section properties | `ec3-member-stability` (`mm2, mm4`) | `structural-frame-analysis-3d` (`m2, m4`) | `A * 1e-6`, `Iy * 1e-12`, `Iz * 1e-12`, `It * 1e-12` |
+| Wind pressure | `ec1-wind-actions` (`kPa`) | `structural-frame-analysis-3d` (`N/m`) | `qp_kPa * 1000 * c_net * spacing_m` |
+| Member forces | `structural-frame-analysis-3d` (`N, Nm`) | `ec3-member-stability` (`kN, kNm`) | `N / 1000`, `M / 1000` |
+| Displacements | `structural-frame-analysis-3d` (`m`) | SLS report (`mm`) | `u * 1000` |
+
 ## 7. Expected output structure
 
 - Geometry & actions summary (`ha`, `qp`, `T1_rayleigh_s`, `Fb_kN`), governing

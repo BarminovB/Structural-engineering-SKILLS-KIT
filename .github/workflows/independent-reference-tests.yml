@@ -47,6 +47,12 @@ jobs:
       - name: Run EN 1993-1-1 member stability reference tests
         run: python -m pytest -q engineering-library/benchmarks/en1993-1-1/member-stability-rolled-ih/test_reference.py
 
+      - name: Run EN 1993-1-8 steel connections reference tests
+        run: python -m pytest -q engineering-library/benchmarks/en1993-1-8/bolts-welds-and-baseplates/test_reference.py
+
+      - name: Run EN 1997-1 and EN 1992-1-1 pad foundation reference tests
+        run: python -m pytest -q engineering-library/benchmarks/en1997-1/pad-foundation-ec7-ec2/test_reference.py
+
       - name: Run 3D Frame and Truss FEM reference tests
         run: python -m pytest -q engineering-library/benchmarks/structural-analysis/frame-truss-3d-and-rayleigh/test_reference.py
 

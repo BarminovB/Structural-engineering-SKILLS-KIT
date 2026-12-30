@@ -44,7 +44,10 @@ pipe-bundle projected wind height & $c_f$, wind/seismic site parameters.
 
 Delegates Eurocode equations to the composed skills; hydrotest uses $\gamma = 1.20$
 without concurrent wind/seismic; operating wind uses $\gamma_G = 1.35$,
-$\gamma_W = 1.50$, $\psi_{0,\text{fric}} = 0.6$.
+$\gamma_W = 1.50$, $\psi_{0,\text{fric}} = 0.6$. Unit boundaries: convert EC3
+section properties (`mm2 -> m2` via `1e-6`, `mm4 -> m4` via `1e-12`) into
+`structural-frame-analysis-3d` (`N, m, Pa, kg, s`), and divide FEM forces
+(`N, Nm`) by `1000` before calling `ec3-member-stability` (`kN, kNm, mm`).
 
 ## 7. Expected output structure
 

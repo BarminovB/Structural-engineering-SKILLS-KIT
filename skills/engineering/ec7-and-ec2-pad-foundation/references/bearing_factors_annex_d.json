@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "engineering-library/benchmarks/en1997-1/pad-foundation-ec7-ec2/build_skill_references.py",
+  "drained_factors_by_phi_deg": {
+    "20": {
+      "Nq": 6.39939,
+      "Nc": 14.83471,
+      "Ngamma": 3.93044
+    },
+    "25": {
+      "Nq": 10.66214,
+      "Nc": 20.72053,
+      "Ngamma": 9.01106
+    },
+    "30": {
+      "Nq": 18.40112,
+      "Nc": 30.13963,
+      "Ngamma": 20.09309
+    },
+    "35": {
+      "Nq": 33.29609,
+      "Nc": 46.1236,
+      "Ngamma": 45.22793
+    },
+    "40": {
+      "Nq": 64.19521,
+      "Nc": 75.31311,
+      "Ngamma": 106.05415
+    }
+  }
+}

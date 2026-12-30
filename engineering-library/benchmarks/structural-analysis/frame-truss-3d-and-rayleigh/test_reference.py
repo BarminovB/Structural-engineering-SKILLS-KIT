@@ -221,3 +221,25 @@ def test_out_of_scope_and_mechanism_rejections():
     # 5. Unsupported member type
     with pytest.raises(ValueError, match="unsupported member type"):
         rc.analyse_static({"nodes": {"A": [0, 0, 0], "B": [3, 0, 0]}, "members": [{"id": "M", "i": "A", "j": "B", "type": "cable", **sec}], "supports": {"A": list(rc.DOF_NAMES)}})
+
+
+def test_p_delta_sway_sensitivity_regimes():
+    r1 = rc.p_delta_sway_sensitivity(1000e3, 200e3, 0.04, 4.0)  # theta = 0.05, alpha_cr = 20
+    assert r1["theta"] == pytest.approx(0.05, rel=1e-12)
+    assert r1["alpha_cr"] == pytest.approx(20.0, rel=1e-12)
+    assert r1["regime"] == "first_order_sufficient"
+    r2 = rc.p_delta_sway_sensitivity(1000e3, 100e3, 0.06, 4.0)  # theta = 0.15, alpha_cr = 6.667
+    assert r2["regime"] == "amplified_sway_required"
+    assert r2["amplification_factor"] == pytest.approx(1.0 / 0.85, rel=1e-12)
+    r3 = rc.p_delta_sway_sensitivity(1000e3, 50e3, 0.08, 4.0)  # theta = 0.40, alpha_cr = 2.5
+    assert r3["regime"] == "full_nonlinear_second_order_required"
+
+
+def test_cqc_and_srss_modal_combinations():
+    # Identical frequencies => rho = 1.0 => CQC equals absolute sum |R1 + R2|
+    assert rc.cqc_correlation(10.0, 10.0, 0.05, 0.05) == pytest.approx(1.0, rel=1e-12)
+    assert rc.combine_modal_responses([3.0, 4.0], [10.0, 10.0], method="CQC") == pytest.approx(7.0, rel=1e-12)
+    assert rc.combine_modal_responses([3.0, 4.0], [10.0, 10.0], method="SRSS") == pytest.approx(5.0, rel=1e-12)
+    # Well-separated frequencies (r = 5.0) => CQC closely approaches SRSS
+    cqc_sep = rc.combine_modal_responses([3.0, 4.0], [10.0, 50.0], method="CQC")
+    assert cqc_sep == pytest.approx(5.0, rel=5e-3)

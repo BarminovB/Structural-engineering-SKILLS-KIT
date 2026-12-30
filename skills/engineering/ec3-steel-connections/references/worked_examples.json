@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "engineering-library/benchmarks/en1993-1-8/bolts-welds-and-baseplates/build_skill_references.py",
+  "m20_8_8_combined_shear_tension": {
+    "Fv_Rd_kN": 94.08,
+    "Fb_Rd_kN": 148.36364,
+    "Ft_Rd_kN": 141.12,
+    "alpha_b": 0.60606,
+    "k1": 2.5,
+    "util_shear": 0.63776,
+    "util_bearing": 0.40441,
+    "util_tension": 0.35431,
+    "util_interaction": 0.89083,
+    "governing_util": 0.89083
+  },
+  "fillet_weld_a6_s355": {
+    "fvw_d_MPa": 261.73212,
+    "Fw_Rd_kN_per_m": 1570.39273,
+    "total_simplified_Rd_kN": 314.07855,
+    "directional_vm_MPa": 190.78784,
+    "limit_vm_MPa": 453.33333,
+    "limit_norm_MPa": 367.2,
+    "util_directional": 0.42086
+  },
+  "heb300_baseplate_c30": {
+    "fjd_MPa": 13.33333,
+    "c_eff_mm": 74.47735,
+    "A_eff_mm2": 168890.22039,
+    "Nj_Rd_kN": 2251.86961,
+    "util_compression": 0.53289
+  }
+}

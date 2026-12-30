@@ -1,0 +1,20 @@
+{
+  "benchmark_id": "SESK-EC7-EC2-PAD-001",
+  "title": "Reinforced concrete pad foundation geotechnical (EN 1997-1 Annex D) and structural (EN 1992-1-1 §6.4.4) checks",
+  "discipline": "geotechnical_and_concrete",
+  "status": "draft_pad_foundation_verification_pending",
+  "status_date": "2026-12-27",
+  "scope": "Rectangular pad footings (B <= L) under vertical load, shear and biaxial moment: Meyerhof effective area, EN 1997-1 Annex D drained and undrained bearing capacity, §6.5.3 sliding, and EN 1992-1-1 cantilever flexure and §6.4.4(2) punching shear perimeter search (DA2 CEN defaults).",
+  "standards": ["EN 1997-1:2004", "EN 1992-1-1:2004"],
+  "files": {
+    "independent_reference": "reference_calculation.py",
+    "reference_generator": "build_skill_references.py",
+    "reference_tests": "test_reference.py",
+    "verification_report": "verification_report.md"
+  },
+  "limitations": [
+    "Horizontal ground and footing base, homogeneous soil stratum, no groundwater buoyancy correction.",
+    "Settlement (SLS) and uplift/tension anchor piles excluded.",
+    "Draft - Pad Foundation Verification Pending; not approved for design use."
+  ]
+}

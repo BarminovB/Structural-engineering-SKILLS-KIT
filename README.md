@@ -40,6 +40,8 @@ Use the Skills Kit to develop a bounded structural engineering application, then
 ## Start here
 
 - [Skills framework](skills/README.md)
+- [Usage and prompt playbook](skills/USAGE_AND_PROMPT_PLAYBOOK.md)
+- [Small-model operation guide (Qwen 3.5 4B)](skills/USING_SKILLS_WITH_SMALL_MODELS.md)
 - [Architecture overview](architecture/README.md)
 - [Engineering calculation and dependency rules](architecture/LIBRARY_INTEGRATION.md)
 - [Engineering knowledge references](knowledge-base/README.md)

@@ -45,7 +45,10 @@ areas & second moments (`mm2`, `mm4`), `steel_grade`, `pipe_operating_kN_m`,
 ## 6. Equations, units and assumptions
 
 Delegates Eurocode and 3D truss equations to the composed skills; analytical
-midspan chord benchmark $N_{\text{SLS}} \approx 0.5 w L^2 / (8 H)$.
+midspan chord benchmark $N_{\text{SLS}} \approx 0.5 w L^2 / (8 H)$. Unit
+boundaries: convert chord/web `A_mm2 * 1e-6` to `m2` and `kN/m * 1000` to `N/m`
+for `structural-frame-analysis-3d`, and convert nodal displacements `m * 1000`
+to `mm` for `L/300` checks.
 
 ## 7. Expected output structure
 
