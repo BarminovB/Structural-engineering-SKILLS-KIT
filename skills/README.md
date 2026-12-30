@@ -79,6 +79,8 @@ A skill is ready for use when:
 - [EC2 Reinforced Concrete Beam and Section Design](engineering/ec2-reinforced-concrete-beam-and-section/SKILL.md) - reference data in `references/`
 - [EC3 Cross-Section Resistance](engineering/ec3-cross-section-resistance/SKILL.md) - reference data in `references/`
 - [EC3 Member Design and Stability](engineering/ec3-member-stability/SKILL.md) - reference data in `references/`
+- [EC8 Seismic Actions and Lateral Force Method](engineering/ec8-seismic-actions-and-lateral-force/SKILL.md) - reference data in `references/`
+- [3D Structural Frame and Truss FEM Analysis](engineering/structural-frame-analysis-3d/SKILL.md) - reference data in `references/`
 
 ### C. Verification Skills
 

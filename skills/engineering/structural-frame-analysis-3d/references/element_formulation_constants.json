@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "engineering-library/benchmarks/structural-analysis/frame-truss-3d-and-rayleigh/build_skill_references.py",
+  "dof_order_local": [
+    "ux",
+    "uy",
+    "uz",
+    "rx",
+    "ry",
+    "rz"
+  ],
+  "releasable_dofs": [
+    "rx",
+    "ry",
+    "rz"
+  ],
+  "local_axis_convention": {
+    "x": "Along member from node i to node j",
+    "z": "Projection of z_ref orthogonal to x (default global +Z, or global +X for vertical members)",
+    "y": "Cross product z x x (completes right-handed triad; major bending axis Iy in Eurocode 3)"
+  },
+  "bending_planes": {
+    "x_z_plane": {
+      "deflection": "uz",
+      "rotation": "ry = -duz/dx",
+      "inertia": "Iy"
+    },
+    "x_y_plane": {
+      "deflection": "uy",
+      "rotation": "rz = +duy/dx",
+      "inertia": "Iz"
+    }
+  },
+  "bernoulli_eigenvalue_roots_lambda": {
+    "cantilever": 1.8751040687119611,
+    "propped_cantilever": 3.9266023120479185,
+    "simply_supported": 3.141592653589793,
+    "fixed_fixed": 4.730040744862704
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "benchmark_id": "SESK-EC8-SPECTRA-LFM-001",
+  "title": "EN 1998-1:2004 response spectra, fundamental period, Lateral Force Method and appendage seismic forces",
+  "discipline": "seismic_engineering",
+  "status": "draft_seismic_analysis_verification_pending",
+  "status_date": "2026-12-27",
+  "scope": "Horizontal and vertical elastic response spectra (3.2.2.2, 3.2.2.3), horizontal design spectrum (3.2.2.5), empirical and Rayleigh fundamental period estimation (4.3.3.2.2), Lateral Force Method base shear and storey distribution (4.3.3.2), accidental torsional eccentricity (4.3.2) and non-structural element forces (4.3.5.2) using CEN recommended values.",
+  "standard": "EN 1998-1:2004",
+  "standard_generation": "first_generation",
+  "national_annex_basis": "CEN recommended values only (Tables 3.2, 3.3, 3.4, beta = 0.20, gamma_I = 0.8/1.0/1.2/1.4)",
+  "units": {"length": "m", "period": "s", "acceleration": "m/s2", "mass": "kg", "force": "N_and_kN"},
+  "files": {
+    "methodology": "methodology.md",
+    "independent_reference": "reference_calculation.py",
+    "reference_generator": "build_skill_references.py",
+    "reference_tests": "test_reference.py",
+    "verification_report": "verification_report.md"
+  },
+  "sources": [
+    {
+      "id": "eurocodeapplied_verification_2026_p73",
+      "type": "software_verification_document",
+      "title": "Quality Assurance & Verification for structural design calculations in website eurocodeapplied.com (Page 73: EN 1998-1 §4.3.5.2 non-structural elements)",
+      "authors": "C.K.",
+      "publisher": "eurocodeapplied.com",
+      "date": "2026-11-10",
+      "url": "https://eurocodeapplied.com/verification",
+      "access_date": "2026-12-27",
+      "use": "9-case verification matrix for Sa / (alpha * S) across z/H = 0, 0.5, 1.0 and Ta/T1 = 0, 1.0, large.",
+      "rights_status": "unresolved_link_and_cite",
+      "rights_note": "Cited and linked only; factual comparison values only."
+    },
+    {
+      "id": "jrc_eur_25204_2012",
+      "type": "official_eurocodes_jrc_publication",
+      "title": "Eurocode 8: Seismic Design of Buildings — Worked Examples (EUR 25204 EN)",
+      "publisher": "European Commission, Joint Research Centre",
+      "date": "2012",
+      "url": "https://eurocodes.jrc.ec.europa.eu/",
+      "access_date": "2026-12-27",
+      "use": "Lateral Force Method workflow, lambda = 0.85 criterion, and Rayleigh period formulation.",
+      "rights_status": "link_and_cite"
+    },
+    {
+      "id": "en_1998_1_2004",
+      "type": "normative_standard_reference",
+      "title": "EN 1998-1:2004, Eurocode 8: Design of structures for earthquake resistance - Part 1: General rules, seismic actions and rules for buildings",
+      "clauses": ["3.1.2", "3.2.1", "3.2.2.2", "3.2.2.3", "3.2.2.5", "4.2.5", "4.3.2", "4.3.3.2", "4.3.5.2"],
+      "use": "Normative basis.",
+      "rights_status": "licensed_standard_not_accessed",
+      "rights_note": "Equations and CEN recommended parameters were corroborated from secondary sources and await confirmation against the licensed standard."
+    }
+  ],
+  "limitations": [
+    "Ground types A to E only; special ground types S1 and S2 require site-specific geotechnical studies and are rejected.",
+    "CEN recommended values only; no National Annex overrides.",
+    "Lateral Force Method is restricted to elevation-regular structures with T1 <= min(4*TC, 2.0 s); irregular or tall structures require 3D Modal Response Spectrum Analysis.",
+    "Draft - Seismic Analysis Verification Pending; not approved for design use."
+  ]
+}

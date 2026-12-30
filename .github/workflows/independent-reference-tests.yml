@@ -47,5 +47,11 @@ jobs:
       - name: Run EN 1993-1-1 member stability reference tests
         run: python -m pytest -q engineering-library/benchmarks/en1993-1-1/member-stability-rolled-ih/test_reference.py
 
+      - name: Run 3D Frame and Truss FEM reference tests
+        run: python -m pytest -q engineering-library/benchmarks/structural-analysis/frame-truss-3d-and-rayleigh/test_reference.py
+
+      - name: Run EN 1998-1 seismic spectra and lateral force reference tests
+        run: python -m pytest -q engineering-library/benchmarks/en1998-1/spectra-and-lateral-force/test_reference.py
+
       - name: Run the pilot test suite
         run: python -m pytest -q pilot/ec3-cross-section

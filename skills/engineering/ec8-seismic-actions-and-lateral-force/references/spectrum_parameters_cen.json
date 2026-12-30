@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "engineering-library/benchmarks/en1998-1/spectra-and-lateral-force/build_skill_references.py",
+  "standard": "EN 1998-1:2004 (CEN recommended values, no National Annex)",
+  "g_default_m_s2": 9.81,
+  "beta_cen": 0.2,
+  "horizontal_tables_3_2_and_3_3": {
+    "Type 1": {
+      "A": {
+        "S": 1.0,
+        "TB": 0.15,
+        "TC": 0.4,
+        "TD": 2.0
+      },
+      "B": {
+        "S": 1.2,
+        "TB": 0.15,
+        "TC": 0.5,
+        "TD": 2.0
+      },
+      "C": {
+        "S": 1.15,
+        "TB": 0.2,
+        "TC": 0.6,
+        "TD": 2.0
+      },
+      "D": {
+        "S": 1.35,
+        "TB": 0.2,
+        "TC": 0.8,
+        "TD": 2.0
+      },
+      "E": {
+        "S": 1.4,
+        "TB": 0.15,
+        "TC": 0.5,
+        "TD": 2.0
+      }
+    },
+    "Type 2": {
+      "A": {
+        "S": 1.0,
+        "TB": 0.05,
+        "TC": 0.25,
+        "TD": 1.2
+      },
+      "B": {
+        "S": 1.35,
+        "TB": 0.05,
+        "TC": 0.25,
+        "TD": 1.2
+      },
+      "C": {
+        "S": 1.5,
+        "TB": 0.1,
+        "TC": 0.25,
+        "TD": 1.2
+      },
+      "D": {
+        "S": 1.8,
+        "TB": 0.1,
+        "TC": 0.3,
+        "TD": 1.2
+      },
+      "E": {
+        "S": 1.6,
+        "TB": 0.05,
+        "TC": 0.25,
+        "TD": 1.2
+      }
+    }
+  },
+  "vertical_table_3_4": {
+    "Type 1": {
+      "avg_over_ag": 0.9,
+      "TB": 0.05,
+      "TC": 0.15,
+      "TD": 1.0
+    },
+    "Type 2": {
+      "avg_over_ag": 0.45,
+      "TB": 0.05,
+      "TC": 0.15,
+      "TD": 1.0
+    }
+  },
+  "importance_factors_buildings_4_2_5": {
+    "I": 0.8,
+    "II": 1.0,
+    "III": 1.2,
+    "IV": 1.4
+  },
+  "empirical_period_Ct_4_3_3_2_2": {
+    "steel_moment_frame": 0.085,
+    "concrete_moment_frame": 0.075,
+    "eccentrically_braced_steel": 0.075,
+    "other": 0.05
+  }
+}

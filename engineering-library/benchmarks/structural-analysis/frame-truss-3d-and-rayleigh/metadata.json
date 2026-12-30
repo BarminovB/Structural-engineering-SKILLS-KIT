@@ -1,0 +1,83 @@
+{
+  "benchmark_id": "SESK-FEM-FRAME3D-001",
+  "title": "3D linear elastic frame/truss FEM analysis, modal eigenfrequencies and Rayleigh fundamental period",
+  "discipline": "structural_analysis",
+  "status": "draft_fem_analysis_verification_pending",
+  "status_date": "2026-12-27",
+  "scope": "Linear elastic 3D space-frame (12-DOF Euler-Bernoulli with St. Venant torsion) and 3D space-truss elements, uniform member distributed loads, rotational end-releases by static condensation, consistent and lumped mass modal eigenvalue analysis, single-mode spectral response and Rayleigh fundamental period estimation.",
+  "standard": "Classical matrix structural analysis (Euler-Bernoulli beam theory, St. Venant torsion, Rayleigh quotient, EN 1998-1:2004 eq. 4.9)",
+  "standard_generation": "mechanics_and_first_generation_en1998",
+  "units": "Consistent SI or user units (tested in N/mm/MPa, kN/m/kNm and N/m/kg/Pa/s)",
+  "files": {
+    "methodology": "methodology.md",
+    "independent_reference": "reference_calculation.py",
+    "reference_generator": "build_skill_references.py",
+    "reference_tests": "test_reference.py",
+    "verification_report": "verification_report.md"
+  },
+  "sources": [
+    {
+      "id": "sofistik_be3_2023",
+      "type": "software_verification_example",
+      "title": "Verification Manual, BE3: Beam Stresses and Deflections",
+      "publisher": "SOFiSTiK AG",
+      "date": "2023",
+      "url": "https://docs.sofistik.com/2023/en/verification/_static/verification/pdf/be3.pdf",
+      "access_date": "2026-12-27",
+      "use": "Overhanging beam midspan deflection (0.529 mm) and bending stress (47.619 MPa) under uniform overhang load.",
+      "rights_status": "permission_required_for_reproduction",
+      "rights_note": "Cited and linked only; factual comparison values only."
+    },
+    {
+      "id": "sofistik_be25_2023",
+      "type": "software_verification_example",
+      "title": "Verification Manual, BE25: Eigenvalue Analysis of a Beam Under Various End Constraints",
+      "publisher": "SOFiSTiK AG",
+      "date": "2023",
+      "url": "https://docs.sofistik.com/2023/en/verification/_static/verification/pdf/be25.pdf",
+      "access_date": "2026-12-27",
+      "use": "Consistent-mass 10-element beam first eigenfrequencies for cantilever (0.457 Hz), propped cantilever (2.004 Hz), simply supported (1.283 Hz) and fixed-fixed (2.907 Hz).",
+      "rights_status": "permission_required_for_reproduction",
+      "rights_note": "Cited and linked only; factual comparison values only."
+    },
+    {
+      "id": "sofistik_be40_2023",
+      "type": "software_verification_example",
+      "title": "Verification Manual, BE40: Portal Frame (Linear Case)",
+      "publisher": "SOFiSTiK AG",
+      "date": "2023",
+      "url": "https://docs.sofistik.com/2023/en/verification/_static/verification/pdf/be40.pdf",
+      "access_date": "2026-12-27",
+      "use": "Fixed-base portal frame linear thrust (5.54 kN) and moments (9.23 kNm, 18.46 kNm) under uniform beam load.",
+      "rights_status": "permission_required_for_reproduction",
+      "rights_note": "Cited and linked only; factual comparison values only."
+    },
+    {
+      "id": "sofistik_be57_2023",
+      "type": "software_verification_example",
+      "title": "Verification Manual, BE57: Response Spectrum Analysis of a Simply Supported Beam",
+      "publisher": "SOFiSTiK AG",
+      "date": "2023",
+      "url": "https://docs.sofistik.com/2023/en/verification/_static/verification/pdf/be57.pdf",
+      "access_date": "2026-12-27",
+      "use": "First-mode eigenfrequency (6.10 Hz), modal participation factor (4/pi), peak displacement (14.22 mm) and bending moment (108.41 kNm).",
+      "rights_status": "permission_required_for_reproduction",
+      "rights_note": "Cited and linked only; factual comparison values only."
+    },
+    {
+      "id": "timoshenko_1937_1940",
+      "type": "textbook",
+      "title": "Vibration Problems in Engineering (1937) and Strength of Materials Part I (1940)",
+      "authors": "S. Timoshenko",
+      "use": "Closed-form Euler-Bernoulli deflection and eigenfrequency roots.",
+      "rights_status": "link_and_cite"
+    }
+  ],
+  "limitations": [
+    "Small-displacement linear elastic Euler-Bernoulli beam and truss theory only; Timoshenko shear deformation is neglected.",
+    "St. Venant uniform torsion (GJ/L) only; warping torsion (7-DOF) is excluded.",
+    "No geometric (P-Delta) or material nonlinearity and no tension-only cable elements.",
+    "Dense Cholesky and cyclic Jacobi linear algebra are intended for small to medium models (up to ~300 active DOFs).",
+    "Draft - FEM Analysis Verification Pending; not approved for design use."
+  ]
+}

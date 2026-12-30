@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "engineering-library/benchmarks/structural-analysis/frame-truss-3d-and-rayleigh/build_skill_references.py",
+  "cases": [
+    {
+      "id": "sofistik_be3_overhanging_beam",
+      "source": "SOFiSTiK Verification Manual BE3 (2023) / Timoshenko (1940)",
+      "units": "N, mm, MPa",
+      "expected": {
+        "uz_midspan_mm": {
+          "value": 0.529101,
+          "published": 0.529,
+          "rel_tol": 0.002
+        },
+        "sigma_max_MPa": {
+          "value": 47.619048,
+          "published": 47.619,
+          "rel_tol": 0.0001
+        }
+      }
+    },
+    {
+      "id": "sofistik_be40_portal_frame_linear",
+      "source": "SOFiSTiK Verification Manual BE40 Table 3 (2023) / Schneider (2010)",
+      "units": "kN, m, kNm",
+      "expected": {
+        "H_base_kN": {
+          "value": 5.538458,
+          "published": 5.54,
+          "rel_tol": 0.003
+        },
+        "M_base_kNm": {
+          "value": 9.230758,
+          "published": 9.23,
+          "rel_tol": 0.003
+        },
+        "M_knee_kNm": {
+          "value": 18.461532,
+          "published": 18.46,
+          "rel_tol": 0.003
+        }
+      }
+    },
+    {
+      "id": "spatial_3d_l_bent_torsion_and_bending",
+      "source": "Closed-form Castigliano energy solution",
+      "units": "N, mm, MPa",
+      "expected": {
+        "uz_tip_mm": {
+          "value": -45.833333,
+          "analytical": -45.833333,
+          "rel_tol": 1e-09
+        },
+        "Tx_support_Nmm": {
+          "value": 15000000.0,
+          "analytical": 15000000.0,
+          "rel_tol": 1e-09
+        }
+      }
+    },
+    {
+      "id": "sofistik_be25_beam_eigenfrequencies",
+      "source": "SOFiSTiK Verification Manual BE25 (2023) / Timoshenko (1937)",
+      "units": "Hz",
+      "expected": {
+        "cantilever": {
+          "f1_Hz": 0.456905
+        },
+        "propped_cantilever": {
+          "f1_Hz": 2.003621
+        },
+        "simply_supported": {
+          "f1_Hz": 1.282558
+        },
+        "fixed_fixed": {
+          "f1_Hz": 2.907497
+        }
+      }
+    },
+    {
+      "id": "two_storey_frame_rayleigh_vs_modal",
+      "source": "Independent modal eigenvalue vs Rayleigh quotient cross-check",
+      "units": "s",
+      "expected": {
+        "T1_modal_s": {
+          "value": 0.74734
+        },
+        "T1_rayleigh_s": {
+          "value": 0.74355
+        },
+        "T2_modal_s": {
+          "value": 0.224847
+        }
+      }
+    }
+  ]
+}
