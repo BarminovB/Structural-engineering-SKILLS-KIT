@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "engineering-library/benchmarks/typical-structures/stair-tower/build_skill_references.py",
+  "input": {
+    "plan_x_m": 3.5,
+    "plan_y_m": 3.0,
+    "storey_height_m": 3.2,
+    "n_storeys": 4,
+    "column_area_mm2": 5380.0,
+    "column_i_mm4": 36900000.0,
+    "brace_area_mm2": 1400.0,
+    "brace_i_mm4": 1800000.0,
+    "steel_grade": "S355",
+    "landing_dead_kN_m2": 2.5,
+    "landing_live_kN_m2": 4.0,
+    "vb_0_m_s": 26.0,
+    "terrain_category": "II",
+    "agR_m_s2": 1.5,
+    "ground_type": "B",
+    "seismic_q": 2.0
+  },
+  "expected": {
+    "total_height_m": 12.8,
+    "T1_rayleigh_x_s": 0.20617,
+    "lambda_ec8": 0.85,
+    "seismic_Fb_kN": 30.29587,
+    "wind_base_shear_kN": 58.37949,
+    "column_buckling_util": 0.10486,
+    "brace_buckling_util": 0.41593,
+    "min_base_reaction_z_kN": -18.41891,
+    "sls_top_drift_mm": 4.4999,
+    "sls_drift_limit_mm": 64.0,
+    "max_equilibrium_residual": 0.0
+  }
+}

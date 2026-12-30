@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "SESK-TYP-PIPE-BRIDGE-001",
+  "title": "Simply supported 3D steel Pratt-truss pipe bridge (EN 1990 / EC1 / EC8 / 3D FEM / EC3)",
+  "discipline": "typical_structures",
+  "status": "draft_pipe_bridge_verification_pending",
+  "status_date": "2026-12-27",
+  "scope": "Single-span 3D Pratt-truss steel pipe bridge (10-40 m span, 6-12 even panels) under operating pipe gravity, transverse wind and Rayleigh seismic forces with 3D truss FEM, EC3 §6.3.1 buckling and L/300 deflection checks.",
+  "standards": ["EN 1990:2002", "EN 1991-1-4:2005+A1:2010", "EN 1993-1-1:2005", "EN 1998-1:2004"],
+  "files": {
+    "independent_reference": "reference_calculation.py",
+    "reference_generator": "build_skill_references.py",
+    "reference_tests": "test_reference.py",
+    "verification_report": "verification_report.md"
+  },
+  "limitations": [
+    "Pin-jointed 3D truss idealisation; secondary chord bending and gusset eccentricities excluded.",
+    "Draft - Pipe Bridge Verification Pending; not approved for design use."
+  ]
+}

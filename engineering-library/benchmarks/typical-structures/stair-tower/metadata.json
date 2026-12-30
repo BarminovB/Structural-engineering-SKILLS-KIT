@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "SESK-TYP-STAIR-TOWER-001",
+  "title": "Freestanding 3D braced steel stair tower (EN 1990 / EC1 / EC8 / 3D FEM / EC3)",
+  "discipline": "typical_structures",
+  "status": "draft_stair_tower_verification_pending",
+  "status_date": "2026-12-27",
+  "scope": "Freestanding 4-column 3D braced steel stair tower (2-8 storeys) under landing gravity, enclosed wind and Rayleigh seismic forces with 3D FEM, EC3 §6.3.1 column/brace buckling, base uplift and H/200 drift checks.",
+  "standards": ["EN 1990:2002", "EN 1991-1-1:2002", "EN 1991-1-4:2005+A1:2010", "EN 1993-1-1:2005", "EN 1998-1:2004"],
+  "files": {
+    "independent_reference": "reference_calculation.py",
+    "reference_generator": "build_skill_references.py",
+    "reference_tests": "test_reference.py",
+    "verification_report": "verification_report.md"
+  },
+  "limitations": [
+    "Compression-capable perimeter bracing only; tension-only rod bracing and stair stringer vibration excluded.",
+    "Draft - Stair Tower Verification Pending; not approved for design use."
+  ]
+}

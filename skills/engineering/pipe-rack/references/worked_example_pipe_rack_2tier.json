@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "engineering-library/benchmarks/typical-structures/pipe-rack/build_skill_references.py",
+  "input": {
+    "width_m": 6.0,
+    "tier1_height_m": 4.5,
+    "tier2_height_m": 7.5,
+    "bay_spacing_m": 6.0,
+    "column_profile": "HEB240",
+    "beam_profile": "IPE300",
+    "steel_grade": "S355",
+    "pipe_operating_tier1_kN_m": 18.0,
+    "pipe_operating_tier2_kN_m": 12.0,
+    "pipe_hydrotest_extra_kN_m": 6.0,
+    "friction_coeff_mu": 0.2,
+    "wind_pipe_height_m": 1.2,
+    "wind_cf": 1.2,
+    "vb_0_m_s": 26.0,
+    "terrain_category": "II",
+    "agR_m_s2": 1.5,
+    "ground_type": "C",
+    "seismic_q": 2.0
+  },
+  "expected": {
+    "T1_rayleigh_s": 0.531803,
+    "lambda_ec8": 1.0,
+    "seismic_Fb_kN": 40.6572,
+    "tier2_pipe_anchor_Fa_kN": 16.3722,
+    "max_column_util": 0.2984,
+    "max_beam_util": 0.6977,
+    "sls_top_drift_mm": 6.833
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "engineering-library/benchmarks/typical-structures/hangar-portal-frame/build_skill_references.py",
+  "case_id": "industrial_hangar_18m_ipe450_ipe400_s355",
+  "input": {
+    "span_m": 18.0,
+    "eaves_height_m": 6.0,
+    "roof_pitch_deg": 10.0,
+    "frame_spacing_m": 6.0,
+    "building_length_m": 30.0,
+    "base_type": "pinned",
+    "column_profile": "IPE450",
+    "rafter_profile": "IPE400",
+    "steel_grade": "S355",
+    "roof_dead_kN_m2": 0.45,
+    "snow_sk_kN_m2": 1.2,
+    "vb_0_m_s": 26.0,
+    "terrain_category": "II",
+    "agR_m_s2": 1.5,
+    "ground_type": "B",
+    "seismic_q": 2.0,
+    "rafter_restraint_spacing_m": 2.0,
+    "column_restraint_spacing_m": 2.0,
+    "psi_2_snow": 0.0,
+    "cpe_roof_windward": -0.7,
+    "cpe_roof_leeward": -0.4
+  },
+  "expected": {
+    "apex_height_m": 7.586943,
+    "qp_max_kPa": 0.920889,
+    "T1_rayleigh_s": 0.654989,
+    "seismic_Fb_kN": 12.1895,
+    "lambda_ec8": 1.0,
+    "column_utilisation": 0.5188,
+    "column_combo": "ULS_GRAV",
+    "rafter_utilisation": 0.6441,
+    "rafter_combo": "ULS_GRAV",
+    "sls_apex_deflection_mm": 62.535,
+    "sls_eaves_sway_mm": 25.036
+  }
+}

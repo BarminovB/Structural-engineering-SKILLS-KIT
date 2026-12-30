@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "engineering-library/benchmarks/typical-structures/pipe-bridge/build_skill_references.py",
+  "input": {
+    "span_m": 24.0,
+    "width_m": 3.0,
+    "depth_m": 2.5,
+    "n_panels": 8,
+    "elevation_m": 8.0,
+    "chord_area_mm2": 4500.0,
+    "chord_i_mm4": 22000000.0,
+    "web_area_mm2": 2200.0,
+    "web_i_mm4": 5500000.0,
+    "steel_grade": "S355",
+    "pipe_operating_kN_m": 20.0,
+    "wind_area_per_m_m2_m": 1.5,
+    "vb_0_m_s": 26.0,
+    "terrain_category": "II",
+    "agR_m_s2": 1.2,
+    "ground_type": "B",
+    "seismic_q": 1.5
+  },
+  "expected": {
+    "T1_lateral_rayleigh_s": 0.27422,
+    "seismic_Fb_kN": 120.72158,
+    "max_chord_comp_kN": 388.8,
+    "max_chord_tens_kN": 382.31847,
+    "chord_comp_util": 0.28435,
+    "chord_tens_util": 0.23932,
+    "web_comp_util": 0.36513,
+    "sls_mid_chord_fem_kN": 288.0,
+    "sls_mid_chord_analytical_kN": 288.0,
+    "sls_deflection_mm": 20.82141,
+    "sls_deflection_limit_mm": 80.0,
+    "max_equilibrium_residual_uls": 0.0
+  }
+}

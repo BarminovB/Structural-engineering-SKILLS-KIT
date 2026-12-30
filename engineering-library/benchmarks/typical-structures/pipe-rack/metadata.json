@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "SESK-TYP-PIPE-RACK-001",
+  "title": "Two-tier steel process pipe rack transverse bent (EN 1990 / EC1 / EC8 / 3D FEM / EC3)",
+  "discipline": "typical_structures",
+  "status": "draft_pipe_rack_verification_pending",
+  "status_date": "2026-12-27",
+  "scope": "Two-tier fixed-base steel process pipe rack bent under operating, hydrotest, thermal sliding friction, pipe-bundle wind and Rayleigh seismic / appendage anchor forces.",
+  "standards": ["EN 1990:2002", "EN 1991-1-4:2005+A1:2010", "EN 1993-1-1:2005", "EN 1998-1:2004"],
+  "files": {
+    "independent_reference": "reference_calculation.py",
+    "reference_generator": "build_skill_references.py",
+    "reference_tests": "test_reference.py",
+    "verification_report": "verification_report.md"
+  },
+  "limitations": [
+    "Transverse 2-tier bent only; longitudinal braced bays and thermal anchor bays excluded.",
+    "Draft - Pipe Rack Verification Pending; not approved for design use."
+  ]
+}

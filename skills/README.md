@@ -81,6 +81,10 @@ A skill is ready for use when:
 - [EC3 Member Design and Stability](engineering/ec3-member-stability/SKILL.md) - reference data in `references/`
 - [EC8 Seismic Actions and Lateral Force Method](engineering/ec8-seismic-actions-and-lateral-force/SKILL.md) - reference data in `references/`
 - [3D Structural Frame and Truss FEM Analysis](engineering/structural-frame-analysis-3d/SKILL.md) - reference data in `references/`
+- [Hangar Portal Frame](engineering/hangar-portal-frame/SKILL.md) - reference data in `references/`
+- [Process Pipe Rack](engineering/pipe-rack/SKILL.md) - reference data in `references/`
+- [Steel Truss Pipe Bridge](engineering/pipe-bridge/SKILL.md) - reference data in `references/`
+- [Freestanding Braced Steel Stair Tower](engineering/stair-tower/SKILL.md) - reference data in `references/`
 
 ### C. Verification Skills
 
